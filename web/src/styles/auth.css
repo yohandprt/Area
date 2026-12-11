@@ -39,7 +39,7 @@
   max-width: 600px;
 }
 
-.step {
+.steps .step {
   position: relative;
   flex: 1;
   display: flex;
@@ -50,7 +50,7 @@
   animation: ar-up 0.45s var(--ease) both;
 }
 
-.step:not(:last-child)::after {
+.steps .step:not(:last-child)::after {
   content: '';
   position: absolute;
   top: 15px;
@@ -61,11 +61,11 @@
   background: var(--border-strong);
 }
 
-.step.done:not(:last-child)::after {
+.steps .step.done:not(:last-child)::after {
   background: var(--accent);
 }
 
-.step-dot {
+.steps .step-dot {
   width: 32px;
   height: 32px;
   border: 2px solid var(--border-strong);
@@ -78,19 +78,19 @@
   font-weight: 600;
 }
 
-.step.done .step-dot {
+.steps .step.done .step-dot {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
 }
 
-.step[aria-current='step'] .step-dot {
+.steps .step[aria-current='step'] .step-dot {
   border-color: var(--accent);
   color: var(--accent-text);
   animation: ar-halo 2.4s ease-in-out infinite;
 }
 
-.step-label {
+.steps .step-label {
   max-width: 120px;
   font-size: 12px;
   line-height: 16px;
@@ -98,7 +98,7 @@
   color: var(--text-2);
 }
 
-.step[aria-current='step'] .step-label {
+.steps .step[aria-current='step'] .step-label {
   color: var(--text);
   font-weight: 600;
 }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { api } from '../api/client'
 import Help from '../components/Help'
+import Provides from '../components/Provides'
 import Toast from '../components/Toast'
 import { type Service, serviceAccount, serviceIcon, useCatalog, useServiceText } from '../services'
 
@@ -108,16 +109,7 @@ function Capabilities({ service, kind }: { service: Service; kind: 'actions' | '
                 ))}
               </p>
             )}
-            {'outputs' in item && item.outputs.length > 0 && (
-              <p className="provides">
-                <span className="provides-label">{t('services.outputs')}</span>
-                {item.outputs.map((output) => (
-                  <span key={output} className="chip">
-                    {t(`services.output.${output}`, { defaultValue: output })}
-                  </span>
-                ))}
-              </p>
-            )}
+            {'outputs' in item && <Provides label={t('services.outputs')} outputs={item.outputs} />}
           </li>
         ))}
       </ul>

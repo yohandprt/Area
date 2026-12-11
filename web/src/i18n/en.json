@@ -2,7 +2,8 @@
   "language": "Language",
   "home": {
     "title": "Welcome to AREA",
-    "text": "Your workflows will show up here: “when this happens, do that”."
+    "text": "Your workflows will show up here: “when this happens, do that”.",
+    "new": "New workflow"
   },
   "notFound": {
     "title": "Page not found",
@@ -180,5 +181,44 @@
   },
   "toast": {
     "close": "Close notification"
+  },
+  "builder": {
+    "title": "New workflow",
+    "back": "Back to workflows",
+    "name": "Workflow name",
+    "notSaved": "Not saved yet",
+    "guide": {
+      "title": "Your workflow in 3 steps",
+      "hint": "You can change everything at any time",
+      "done": "Done",
+      "when": "When?",
+      "whenHint": "Choose a trigger",
+      "then": "Then?",
+      "thenHint": "Add one or more reactions",
+      "go": "Let's go",
+      "goHint": "Save and turn on"
+    },
+    "trigger": "Trigger",
+    "reaction": "Reaction",
+    "stepOf": "Step {{number}} · {{label}}",
+    "choose": {
+      "actions": "Start by choosing a trigger",
+      "reactions": "Choose a reaction"
+    },
+    "intro": {
+      "actions": "The trigger is the \"when\": the event that starts your workflow. First choose a service.",
+      "reactions": "The reaction is the \"then\": what AREA does when the workflow runs. First choose a service."
+    },
+    "tipTitle": "No idea?",
+    "tipText": "Start with the Timer: \"every day at 09:00\". No connection needed.",
+    "service": "Service",
+    "changeService": "Change service",
+    "optional": "optional",
+    "actionsCount_one": "{{count}} trigger",
+    "actionsCount_other": "{{count}} triggers",
+    "reactionsCount_one": "{{count}} reaction",
+    "reactionsCount_other": "{{count}} reactions",
+    "provides": "Provides:",
+    "next": "You can then add reactions and a condition."
   }
 }

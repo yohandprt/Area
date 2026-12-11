@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
 import AppLayout from './components/AppLayout'
 import PrivateRoute from './components/PrivateRoute'
+import BuilderPage from './pages/BuilderPage'
 import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -17,6 +18,7 @@ export default function App() {
           <Route element={<AppLayout />}>
             <Route index element={<HomePage />} />
             <Route path="services" element={<ServicesPage />} />
+            <Route path="workflows/new" element={<BuilderPage />} />
           </Route>
         </Route>
         <Route path="login" element={<LoginPage />} />

@@ -2,7 +2,8 @@
   "language": "Langue",
   "home": {
     "title": "Bienvenue sur AREA",
-    "text": "Tes workflows apparaîtront ici : « quand il se passe ça, fais ça »."
+    "text": "Tes workflows apparaîtront ici : « quand il se passe ça, fais ça ».",
+    "new": "Nouveau workflow"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -169,5 +170,44 @@
   },
   "toast": {
     "close": "Fermer la notification"
+  },
+  "builder": {
+    "title": "Nouveau workflow",
+    "back": "Retour aux workflows",
+    "name": "Nom du workflow",
+    "notSaved": "Pas encore enregistré",
+    "guide": {
+      "title": "Ton workflow en 3 temps",
+      "hint": "Tu peux tout modifier à tout moment",
+      "done": "Fait",
+      "when": "Quand ?",
+      "whenHint": "Choisis un déclencheur",
+      "then": "Alors ?",
+      "thenHint": "Ajoute une ou plusieurs réactions",
+      "go": "C'est parti",
+      "goHint": "Enregistre et active"
+    },
+    "trigger": "Déclencheur",
+    "reaction": "Réaction",
+    "stepOf": "Étape {{number}} · {{label}}",
+    "choose": {
+      "actions": "Commence par choisir un déclencheur",
+      "reactions": "Choisis une réaction"
+    },
+    "intro": {
+      "actions": "Le déclencheur, c'est le « quand » : l'événement qui lance ton workflow. Choisis d'abord un service.",
+      "reactions": "La réaction, c'est le « alors » : ce que fait AREA quand le workflow se lance. Choisis d'abord un service."
+    },
+    "tipTitle": "Pas d'idée ?",
+    "tipText": "Commence par le Timer : « chaque jour à 09:00 ». Pas besoin de connexion.",
+    "service": "Service",
+    "changeService": "Changer de service",
+    "optional": "facultatif",
+    "actionsCount_one": "{{count}} déclencheur",
+    "actionsCount_other": "{{count}} déclencheurs",
+    "reactionsCount_one": "{{count}} réaction",
+    "reactionsCount_other": "{{count}} réactions",
+    "provides": "Fournit :",
+    "next": "Tu pourras ensuite ajouter des réactions et une condition."
   }
 }
