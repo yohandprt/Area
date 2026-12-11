@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { api } from '../api/client'
 import Help from '../components/Help'
 import Toast from '../components/Toast'
-import { type Service, serviceAccount, serviceIcon, useServiceText } from '../services'
+import { type Service, serviceAccount, serviceIcon, useCatalog, useServiceText } from '../services'
 
 type Capability = Service['actions'][number] | Service['reactions'][number]
 
@@ -217,26 +217,13 @@ function ServiceCard({ service, connection, onDetail }: CardProps) {
 export default function ServicesPage() {
   const { t } = useTranslation()
   const text = useServiceText()
-  const [services, setServices] = useState<Service[]>()
-  const [failed, setFailed] = useState(false)
-  const [attempt, setAttempt] = useState(0)
-  const [connected, setConnected] = useState<string[]>([])
+  const { services, connected, failed, retry, refreshConnected } = useCatalog()
   const [detail, setDetail] = useState<Service>()
   const [pending, setPending] = useState<Service>()
   const [problem, setProblem] = useState<Problem>()
   const [toast, setToast] = useState<{ title: string; text?: string }>()
   const poll = useRef<number>(undefined)
   const popup = useRef<Window>(null)
-
-  useEffect(() => {
-    Promise.all([api.GET('/about.json'), api.GET('/oauth/subscriptions')])
-      .then(([about, subscriptions]) => {
-        if (!about.data || !subscriptions.data) return setFailed(true)
-        setServices(about.data.server.services)
-        setConnected(subscriptions.data.map((subscription) => subscription.service))
-      })
-      .catch(() => setFailed(true))
-  }, [attempt])
 
   // En quittant la page, on arrête d'attendre une connexion.
   useEffect(() => () => clearInterval(poll.current), [])
@@ -253,17 +240,6 @@ export default function ServicesPage() {
 
   // Tant qu'aucun compte n'est connecté, on explique par où commencer.
   const fresh = services?.every((service) => statusOf(service) !== 'on')
-
-  async function refreshConnected() {
-    try {
-      const { data } = await api.GET('/oauth/subscriptions')
-      const accounts = data?.map((subscription) => subscription.service)
-      if (accounts) setConnected(accounts)
-      return accounts
-    } catch {
-      return undefined
-    }
-  }
 
   function stopWaiting() {
     clearInterval(poll.current)
@@ -341,11 +317,6 @@ export default function ServicesPage() {
     connect: () => connect(service),
     disconnect: () => disconnect(service),
   })
-
-  function retry() {
-    setFailed(false)
-    setAttempt(attempt + 1)
-  }
 
   return (
     <>
