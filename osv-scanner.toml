@@ -1,0 +1,17 @@
+# Failles connues mais sans risque pour AREA, ignorées jusqu'à la date ignoreUntil
+# Voir docs/security/sec-deps.md
+
+[[IgnoredVulns]]
+id = "GHSA-xxph-c9ww-hj94"
+ignoreUntil = 2027-01-15
+reason = "guava, seulement dans androidLintTool : l'outil de lint Android, absent de l'APK. Corrigé par une future version de l'Android Gradle Plugin."
+
+[[IgnoredVulns]]
+id = "GHSA-9pwp-9qqc-pr26"
+ignoreUntil = 2027-01-15
+reason = "bcprov (Bouncy Castle), seulement dans androidLintTool : l'outil de lint Android, absent de l'APK. Corrigé par une future version de l'Android Gradle Plugin."
+
+[[IgnoredVulns]]
+id = "GHSA-qp49-qgx5-5m26"
+ignoreUntil = 2027-01-15
+reason = "bcprov (Bouncy Castle), seulement dans androidLintTool : l'outil de lint Android, absent de l'APK. Corrigé par une future version de l'Android Gradle Plugin."
