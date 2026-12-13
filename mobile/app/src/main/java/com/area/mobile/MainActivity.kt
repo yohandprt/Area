@@ -13,6 +13,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -21,6 +22,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.area.mobile.auth.EncryptedTokenStore
+import com.area.mobile.auth.LoginScreen
+import com.area.mobile.auth.TokenStore
+import com.area.mobile.auth.currentEmail
+import com.area.mobile.server.AreaApi
 import com.area.mobile.server.ServerScreen
 import com.area.mobile.server.ServerSettings
 
@@ -30,9 +36,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val settings = ServerSettings(applicationContext)
+        val tokens = EncryptedTokenStore(applicationContext)
         setContent {
             MaterialTheme {
-                AreaApp(settings)
+                AreaApp(settings, tokens)
             }
         }
     }
@@ -40,24 +47,40 @@ class MainActivity : ComponentActivity() {
 
 // Choisit l'écran à afficher
 @Composable
-fun AreaApp(settings: ServerSettings) {
+fun AreaApp(settings: ServerSettings, tokens: TokenStore) {
     var serverUrl by remember { mutableStateOf(settings.url) }
     var editingServer by remember { mutableStateOf(serverUrl == null) }
+    var loggedIn by remember { mutableStateOf(tokens.read() != null) }
+    val url = serverUrl
 
-    if (editingServer) {
-        ServerScreen(initialUrl = serverUrl) { url ->
-            settings.url = url
-            serverUrl = url
+    when {
+        editingServer || url == null -> ServerScreen(initialUrl = serverUrl) { newUrl ->
+            if (newUrl != serverUrl) {
+                tokens.clear()
+                loggedIn = false
+            }
+            settings.url = newUrl
+            serverUrl = newUrl
             editingServer = false
         }
-    } else {
-        HomeScreen(serverUrl = serverUrl.orEmpty(), onChangeServer = { editingServer = true })
+        else -> {
+            val api = remember(url) { AreaApi(url, tokens = tokens, onLoggedOut = { loggedIn = false }) }
+            val changeServer = { editingServer = true }
+            if (loggedIn) {
+                HomeScreen(api, url, onLogout = { tokens.clear(); loggedIn = false }, onChangeServer = changeServer)
+            } else {
+                LoginScreen(api, tokens, onLoggedIn = { loggedIn = true }, onChangeServer = changeServer)
+            }
+        }
     }
 }
 
-// Écran d'accueil temporaire
+// Accueil de l'utilisateur connecté
 @Composable
-fun HomeScreen(serverUrl: String, onChangeServer: () -> Unit) {
+fun HomeScreen(api: AreaApi, serverUrl: String, onLogout: () -> Unit, onChangeServer: () -> Unit) {
+    var email by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(api) { email = currentEmail(api) }
+
     Scaffold { innerPadding ->
         Column(
             modifier = Modifier.fillMaxSize().padding(innerPadding).padding(24.dp),
@@ -65,7 +88,11 @@ fun HomeScreen(serverUrl: String, onChangeServer: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(stringResource(R.string.welcome), style = MaterialTheme.typography.headlineMedium)
+            email?.let { Text(stringResource(R.string.home_logged_in_as, it)) }
             Text(stringResource(R.string.server_current, serverUrl))
+            OutlinedButton(onClick = onLogout) {
+                Text(stringResource(R.string.home_logout))
+            }
             OutlinedButton(onClick = onChangeServer) {
                 Text(stringResource(R.string.server_change))
             }

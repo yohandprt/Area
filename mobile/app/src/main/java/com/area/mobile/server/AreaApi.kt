@@ -1,6 +1,9 @@
 package com.area.mobile.server
 
 import com.area.mobile.api.apis.AuthApi
+import com.area.mobile.auth.BearerInterceptor
+import com.area.mobile.auth.TokenAuthenticator
+import com.area.mobile.auth.TokenStore
 import com.area.mobile.api.apis.DefaultApi
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
@@ -10,9 +13,23 @@ import okhttp3.OkHttpClient
 enum class PingResult { OK, INVALID_URL, UNEXPECTED, UNREACHABLE }
 
 // Crée les clients API d'un serveur
-class AreaApi(val baseUrl: String, private val http: OkHttpClient = defaultHttp) {
-    val default get() = DefaultApi(baseUrl, http)
-    val auth get() = AuthApi(baseUrl, http)
+class AreaApi(
+    val baseUrl: String,
+    http: OkHttpClient = defaultHttp,
+    tokens: TokenStore? = null,
+    onLoggedOut: () -> Unit = {},
+) {
+    private val client = if (tokens == null) {
+        http
+    } else {
+        http.newBuilder()
+            .addInterceptor(BearerInterceptor(tokens))
+            .authenticator(TokenAuthenticator(baseUrl, http, tokens, onLoggedOut))
+            .build()
+    }
+
+    val default get() = DefaultApi(baseUrl, client)
+    val auth get() = AuthApi(baseUrl, client)
 
     companion object {
         val defaultHttp: OkHttpClient = OkHttpClient.Builder()

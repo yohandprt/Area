@@ -13,4 +13,23 @@
     <string name="ping_invalid_url">Adresse invalide : elle doit commencer par http:// ou https:// et ne contenir que l\'hôte et le port</string>
     <string name="ping_unexpected">Réponse inattendue du serveur</string>
     <string name="ping_unreachable">Serveur injoignable : vérifiez l\'adresse et que le téléphone est sur le même réseau</string>
+    <string name="auth_login_title">Connexion</string>
+    <string name="auth_register_title">Créer un compte</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Mot de passe</string>
+    <string name="auth_password_hint">8 caractères minimum</string>
+    <string name="auth_login">Se connecter</string>
+    <string name="auth_register">Créer le compte</string>
+    <string name="auth_to_register">Pas encore de compte ? En créer un</string>
+    <string name="auth_to_login">Déjà un compte ? Se connecter</string>
+    <string name="auth_missing_fields">Saisissez votre email et votre mot de passe</string>
+    <string name="auth_password_too_short">Le mot de passe doit contenir au moins 8 caractères</string>
+    <string name="auth_registered">Compte créé : ouvrez l\'email de confirmation que nous vous avons envoyé, puis connectez-vous</string>
+    <string name="auth_error_credentials">Email ou mot de passe incorrect</string>
+    <string name="auth_error_not_confirmed">Votre email n\'est pas encore confirmé : ouvrez l\'email de confirmation que nous vous avons envoyé</string>
+    <string name="auth_error_email_taken">Un compte existe déjà avec cet email</string>
+    <string name="auth_error_too_many">Trop de tentatives : patientez un moment puis réessayez</string>
+    <string name="auth_error_invalid_input">Format de l\'email ou du mot de passe invalide</string>
+    <string name="home_logged_in_as">Connecté en tant que %1$s</string>
+    <string name="home_logout">Se déconnecter</string>
 </resources>
