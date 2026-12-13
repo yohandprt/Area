@@ -17,6 +17,7 @@ concurrency:
 
 env:
   OSV_SCANNER_VERSION: "2.7.1"
+  GITLEAKS_VERSION: "8.30.1"
 
 jobs:
   # Scan des dépendances (SEC-DEPS)
@@ -43,3 +44,22 @@ jobs:
         with:
           name: osv-report
           path: osv-report.json
+
+  # Scan des secrets sur tout l'historique (SYS-SECRETS)
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLO "$base/$archive"
+          curl -fsSL "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt" | grep " $archive$" | sha256sum -c -
+          tar -xzf "$archive" gitleaks
+          sudo install gitleaks /usr/local/bin/gitleaks
+      - name: Scan full git history
+        run: gitleaks git --redact --no-banner --log-opts="--all" .
