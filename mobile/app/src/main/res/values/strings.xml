@@ -2,4 +2,15 @@
 <resources>
     <string name="app_name">AREA</string>
     <string name="welcome">Welcome to AREA</string>
+    <string name="server_title">Server address</string>
+    <string name="server_help">Enter the address of the AREA server, for example the IP address of the computer running it on your Wi-Fi network. On the phone, localhost means the phone itself.</string>
+    <string name="server_url_label">Server address</string>
+    <string name="server_save">Test and save</string>
+    <string name="server_checking">Testing…</string>
+    <string name="server_current">Server: %1$s</string>
+    <string name="server_change">Change server</string>
+    <string name="ping_ok">Connected to the server</string>
+    <string name="ping_invalid_url">Invalid address: it must start with http:// or https:// and contain only the host and port</string>
+    <string name="ping_unexpected">The server gave an unexpected answer</string>
+    <string name="ping_unreachable">Server unreachable: check the address and that the phone is on the same network</string>
 </resources>

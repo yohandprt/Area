@@ -18,11 +18,12 @@ RUN yes | sdkmanager --licenses > /dev/null \
 
 # Construit l'APK
 FROM sdk AS build
-WORKDIR /app
-COPY . .
+WORKDIR /app/mobile
+COPY docs/api/openapi.json /app/docs/api/openapi.json
+COPY mobile/ .
 RUN ./gradlew --no-daemon assembleDebug
 
 # Copie l'APK dans le volume
 FROM busybox:1.37
-COPY --from=build /app/app/build/outputs/apk/debug/app-debug.apk /client.apk
+COPY --from=build /app/mobile/app/build/outputs/apk/debug/app-debug.apk /client.apk
 CMD ["cp", "/client.apk", "/apk/client.apk"]

@@ -2,4 +2,15 @@
 <resources>
     <string name="app_name">AREA</string>
     <string name="welcome">Bienvenue sur AREA</string>
+    <string name="server_title">Adresse du serveur</string>
+    <string name="server_help">Saisissez l\'adresse du serveur AREA, par exemple l\'adresse IP de l\'ordinateur qui le lance sur votre réseau Wi-Fi. Sur le téléphone, localhost désigne le téléphone lui-même.</string>
+    <string name="server_url_label">Adresse du serveur</string>
+    <string name="server_save">Tester et enregistrer</string>
+    <string name="server_checking">Test en cours…</string>
+    <string name="server_current">Serveur : %1$s</string>
+    <string name="server_change">Changer de serveur</string>
+    <string name="ping_ok">Connecté au serveur</string>
+    <string name="ping_invalid_url">Adresse invalide : elle doit commencer par http:// ou https:// et ne contenir que l\'hôte et le port</string>
+    <string name="ping_unexpected">Réponse inattendue du serveur</string>
+    <string name="ping_unreachable">Serveur injoignable : vérifiez l\'adresse et que le téléphone est sur le même réseau</string>
 </resources>

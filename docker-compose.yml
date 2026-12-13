@@ -53,7 +53,9 @@ services:
 
   # Construit l'APK Android
   apk:
-    build: ./mobile
+    build:
+      context: .
+      dockerfile: mobile/Dockerfile
     volumes:
       - apk-data:/apk
 
