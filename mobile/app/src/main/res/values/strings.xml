@@ -32,4 +32,17 @@
     <string name="auth_error_invalid_input">Invalid email or password format</string>
     <string name="home_logged_in_as">Signed in as %1$s</string>
     <string name="home_logout">Sign out</string>
+    <string name="services_title">Services</string>
+    <string name="services_actions">Actions (triggers)</string>
+    <string name="services_reactions">Reactions</string>
+    <string name="services_needs_account">Needs an account connected from the website</string>
+    <string name="load_failed">Could not load the data from the server</string>
+    <string name="retry">Retry</string>
+    <string name="back">Back</string>
+    <string name="workflows_title">My workflows</string>
+    <string name="workflows_empty">No workflow yet: create one from the website</string>
+    <string name="workflows_on">Enabled</string>
+    <string name="workflows_off">Disabled</string>
+    <string name="workflows_toggle_failed">The server refused the change: refresh the list and try again</string>
+    <string name="refresh">Refresh</string>
 </resources>
