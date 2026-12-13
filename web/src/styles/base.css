@@ -167,8 +167,10 @@ select {
 .i-plug { --i: url('./icons/plug.svg'); }
 .i-plus { --i: url('./icons/plus.svg'); }
 .i-refresh { --i: url('./icons/refresh.svg'); }
+.i-save { --i: url('./icons/save.svg'); }
 .i-server { --i: url('./icons/server.svg'); }
 .i-sun { --i: url('./icons/sun.svg'); }
+.i-trash { --i: url('./icons/trash.svg'); }
 .i-workflow { --i: url('./icons/workflow.svg'); }
 .i-x { --i: url('./icons/x.svg'); }
 .i-x-circle { --i: url('./icons/x-circle.svg'); }

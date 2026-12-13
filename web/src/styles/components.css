@@ -153,6 +153,21 @@
   border-color: var(--error);
 }
 
+/* Message d'erreur sous un champ. */
+.err {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--error);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.err .i {
+  margin-top: 1px;
+}
+
 .input-group {
   position: relative;
   display: flex;

@@ -55,6 +55,37 @@
   font-weight: 500;
 }
 
+.unsaved {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--warning);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.unsaved .short {
+  display: none;
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.b-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Barre du bas sur téléphone, à la place des boutons de l'en-tête. */
+.mbar {
+  display: none;
+}
+
 .bbody {
   width: 100%;
   max-width: 800px;
@@ -96,6 +127,18 @@
   color: var(--on-accent);
 }
 
+.step-num.is-error {
+  border-color: var(--error);
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+/* Une étape reçoit le focus quand on l'ajoute ou qu'on supprime la suivante. */
+.step:focus-visible {
+  outline-offset: 4px;
+  border-radius: 18px;
+}
+
 .step-line {
   flex: 1;
   width: 2px;
@@ -110,6 +153,12 @@
   border-radius: 18px;
   background: var(--surface);
   box-shadow: var(--shadow-sm);
+}
+
+.scard.is-error {
+  border-color: var(--error);
+  box-shadow: 0 0 0 1px var(--error);
+  animation: ar-shake 0.4s ease-out both;
 }
 
 .shead {
@@ -132,6 +181,21 @@
   font-size: 12px;
   line-height: 16px;
   font-weight: 500;
+}
+
+.s-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+  color: var(--error);
+}
+
+.s-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
 }
 
 .s-title {
@@ -271,6 +335,53 @@ fieldset.stack > legend {
   border-radius: 16px;
 }
 
+/* Entre deux étapes : un bouton rond pour insérer une réaction à cet endroit. */
+.gap-add {
+  height: 44px;
+}
+
+.add-dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: auto 0;
+  padding: 0;
+  border: 1px dashed var(--border-input);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.add-dot:hover {
+  transform: rotate(90deg) scale(1.08);
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--surface);
+  color: var(--accent-text);
+}
+
+/* Bandeaux au-dessus des étapes (erreurs d'enregistrement, serveur injoignable). */
+.bbody > .help {
+  margin-bottom: 24px;
+}
+
+.err-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.err-list a {
+  color: var(--text);
+  font-weight: 500;
+}
+
 /* Guide « Ton workflow en 3 temps ». */
 .guide {
   display: flex;
@@ -354,6 +465,41 @@ fieldset.stack > legend {
 
   .bname-input {
     font-size: 16px;
+  }
+
+  .unsaved .long,
+  .b-actions {
+    display: none;
+  }
+
+  .unsaved .short {
+    display: inline;
+  }
+
+  .s-tools .btn-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mbar {
+    position: sticky;
+    bottom: 0;
+    z-index: 12;
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    border-radius: 20px 20px 0 0;
+    background: var(--surface);
+  }
+
+  .mbar .btn {
+    flex: 1;
+  }
+
+  /* Le builder prend tout l'écran : sa barre « Enregistrer » remplace les onglets. */
+  .app:has(.mbar) .tabbar {
+    display: none;
   }
 
   .bbody {

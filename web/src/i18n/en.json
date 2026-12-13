@@ -219,6 +219,37 @@
     "reactionsCount_one": "{{count}} reaction",
     "reactionsCount_other": "{{count}} reactions",
     "provides": "Provides:",
-    "next": "You can then add reactions and a condition."
+    "next": "You can then add reactions and a condition.",
+    "save": "Save",
+    "saving": "Saving…",
+    "unsaved": "Unsaved changes",
+    "unsavedShort": "Not saved",
+    "savedAt": "Saved at {{time}}",
+    "nameMissing": "Give your workflow a name.",
+    "saveFailed": "Can't save right now",
+    "savedTitle": "Workflow saved",
+    "savedText": "It is on and runs on the server.",
+    "addStep": "Add a step",
+    "nextStepTitle": "Next step:",
+    "nextStepText": "add a reaction, then click “Save”: your workflow will run on its own on the server.",
+    "insertAfter": "Insert a reaction after step {{number}}",
+    "removeTrigger": "Delete the trigger",
+    "removeStep": "Delete step {{number}}",
+    "errorCount_one": "{{count}} error",
+    "errorCount_other": "{{count}} errors",
+    "errors": {
+      "title_one": "{{count}} error prevents saving",
+      "title_other": "{{count}} errors prevent saving",
+      "atStep": "Step {{number}}: {{message}}",
+      "required": "“{{field}}” is required.",
+      "invalid": "The value of “{{field}}” is not valid.",
+      "missing_trigger": "Choose a trigger.",
+      "missing_reaction": "Add at least one reaction.",
+      "unknown_action": "Choose a trigger from the list.",
+      "unknown_reaction": "Choose a reaction from the list.",
+      "invalid_condition": "The condition is incomplete.",
+      "unknown_value": "The data {{value}} doesn't exist at this step.",
+      "other": "This step is not valid."
+    }
   }
 }

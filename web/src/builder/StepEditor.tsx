@@ -1,10 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import Provides from '../components/Provides'
 import { type Service, serviceAccount, serviceIcon, useServiceText } from '../services'
-import { type Step, chooseAction, chooseService, setParameter } from './draft'
+import { type Kind, type Step, chooseAction, chooseService, lookup, setParameter } from './draft'
+import { type WorkflowError, errorParam, useErrorText } from './errors'
 
-// « actions » pour le déclencheur, « reactions » pour une réaction : la liste lue dans /about.json.
-type Kind = 'actions' | 'reactions'
 type Param = Service['actions'][number]['params'][number]
 
 // Type de champ HTML selon le type du paramètre ; texte par défaut.
@@ -16,11 +15,13 @@ type Props = {
   step: Step
   services: Service[]
   connected: string[]
+  errors: WorkflowError[]
   onChange: (step: Step) => void
+  onRemove: () => void
 }
 
 // Tant qu'aucun service n'est choisi : une grille de services, avec ce qu'ils proposent.
-function ServicePicker({ kind, services, connected, onPick }: Omit<Props, 'number' | 'step' | 'onChange'> & { onPick: (name: string) => void }) {
+function ServicePicker({ kind, services, connected, onPick }: Pick<Props, 'kind' | 'services' | 'connected'> & { onPick: (name: string) => void }) {
   const { t } = useTranslation()
   const text = useServiceText()
 
@@ -51,7 +52,7 @@ function ServicePicker({ kind, services, connected, onPick }: Omit<Props, 'numbe
   )
 }
 
-function ParamField({ step, param, onChange }: { step: Step; param: Param; onChange: (step: Step) => void }) {
+function ParamField({ step, param, error, onChange }: { step: Step; param: Param; error?: string; onChange: (step: Step) => void }) {
   const { t } = useTranslation()
   const text = useServiceText()
   const id = `step-${step.id}-${param.name}`
@@ -68,30 +69,44 @@ function ParamField({ step, param, onChange }: { step: Step; param: Param; onCha
         id={id}
         type={type}
         required={param.required}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
         value={step.parameters[param.name] ?? ''}
         onChange={(event) => onChange(setParameter(step, param.name, event.target.value))}
       />
+      {error && (
+        <span className="err" id={`${id}-error`}>
+          <span className="i i-14 i-alert-circle" aria-hidden="true" />
+          {error}
+        </span>
+      )}
     </div>
   )
 }
 
 // Une étape du builder : choix du service, puis de l'action (ou réaction), puis ses réglages.
-export default function StepEditor({ kind, number, step, services, connected, onChange }: Props) {
+// Les erreurs du serveur s'affichent sous le champ visé, ou en haut de la carte.
+export default function StepEditor({ kind, number, step, services, connected, errors, onChange, onRemove }: Props) {
   const { t } = useTranslation()
   const text = useServiceText()
+  const errorText = useErrorText(services)
   const choices = services.filter((service) => service[kind].length > 0)
-  const service = choices.find((choice) => choice.name === step.service)
-  const items: (Service['actions'][number] | Service['reactions'][number])[] = service?.[kind] ?? []
-  const item = items.find((choice) => choice.name === step.name)
+  const { service, items, item } = lookup(services, kind, step)
   const label = t(kind === 'actions' ? 'builder.trigger' : 'builder.reaction')
   const titleId = `step-${step.id}-title`
+  const fieldError = (name: string) => {
+    const error = errors.find((candidate) => errorParam(candidate) === name)
+    return error && errorText(error, kind, step)
+  }
+  const cardErrors = errors.filter((error) => !item?.params.some((param) => param.name === errorParam(error)))
 
   return (
-    <section className="step" aria-labelledby={titleId}>
+    <section className="step" id={`step-${step.id}`} tabIndex={-1} aria-labelledby={titleId}>
       <div className="step-rail">
-        <span className={kind === 'actions' ? 'step-num is-trigger' : 'step-num'}>{number}</span>
+        <span className={`step-num${kind === 'actions' ? ' is-trigger' : ''}${errors.length > 0 ? ' is-error' : ''}`}>{number}</span>
+        <span className="step-line" />
       </div>
-      <div className="scard">
+      <div className={errors.length > 0 ? 'scard is-error' : 'scard'}>
         <div className="shead">
           <span className={service ? 'svc' : 'svc is-accent'}>
             <span className={`i i-${service ? serviceIcon(service.name) : 'zap'}`} aria-hidden="true" />
@@ -99,13 +114,37 @@ export default function StepEditor({ kind, number, step, services, connected, on
           <div className="shead-text">
             <span className="s-eyebrow">
               {service ? `${label} · ${text(service.name, 'name', service.name)}` : t('builder.stepOf', { number, label })}
+              {errors.length > 0 && (
+                <span className="s-error">
+                  · <span className="i i-12 i-alert-circle" aria-hidden="true" />
+                  {t('builder.errorCount', { count: errors.length })}
+                </span>
+              )}
             </span>
             <h2 className="s-title" id={titleId}>
               {service && item ? text(service.name, item.name, item.description) : t(`builder.choose.${kind}`)}
             </h2>
           </div>
+          {(kind === 'reactions' || service) && (
+            <div className="s-tools">
+              <button
+                type="button"
+                className="btn btn-ghost btn-icon btn-sm"
+                aria-label={kind === 'actions' ? t('builder.removeTrigger') : t('builder.removeStep', { number })}
+                onClick={onRemove}
+              >
+                <span className="i i-trash" aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
         <div className="sbody">
+          {cardErrors.map((error) => (
+            <p key={`${error.code}-${error.value}`} className="err">
+              <span className="i i-14 i-alert-circle" aria-hidden="true" />
+              {errorText(error, kind, step)}
+            </p>
+          ))}
           {!service && (
             <>
               <p className="t-2">{t(`builder.intro.${kind}`)}</p>
@@ -157,7 +196,7 @@ export default function StepEditor({ kind, number, step, services, connected, on
                 </div>
               </fieldset>
               {item?.params.map((param) => (
-                <ParamField key={param.name} step={step} param={param} onChange={onChange} />
+                <ParamField key={param.name} step={step} param={param} error={fieldError(param.name)} onChange={onChange} />
               ))}
               {item && 'outputs' in item && <Provides label={t('builder.provides')} outputs={item.outputs} />}
             </>

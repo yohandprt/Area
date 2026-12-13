@@ -208,6 +208,37 @@
     "reactionsCount_one": "{{count}} réaction",
     "reactionsCount_other": "{{count}} réactions",
     "provides": "Fournit :",
-    "next": "Tu pourras ensuite ajouter des réactions et une condition."
+    "next": "Tu pourras ensuite ajouter des réactions et une condition.",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "unsaved": "Modifications non enregistrées",
+    "unsavedShort": "Non enregistré",
+    "savedAt": "Enregistré à {{time}}",
+    "nameMissing": "Donne un nom à ton workflow.",
+    "saveFailed": "Impossible d'enregistrer pour l'instant",
+    "savedTitle": "Workflow enregistré",
+    "savedText": "Il est actif et tourne sur le serveur.",
+    "addStep": "Ajouter une étape",
+    "nextStepTitle": "Prochaine étape :",
+    "nextStepText": "ajoute une réaction, puis clique sur « Enregistrer » : ton workflow tournera tout seul sur le serveur.",
+    "insertAfter": "Insérer une réaction après l'étape {{number}}",
+    "removeTrigger": "Supprimer le déclencheur",
+    "removeStep": "Supprimer l'étape {{number}}",
+    "errorCount_one": "{{count}} erreur",
+    "errorCount_other": "{{count}} erreurs",
+    "errors": {
+      "title_one": "{{count}} erreur empêche l'enregistrement",
+      "title_other": "{{count}} erreurs empêchent l'enregistrement",
+      "atStep": "Étape {{number}} : {{message}}",
+      "required": "« {{field}} » est obligatoire.",
+      "invalid": "La valeur de « {{field}} » n'est pas valide.",
+      "missing_trigger": "Choisis un déclencheur.",
+      "missing_reaction": "Ajoute au moins une réaction.",
+      "unknown_action": "Choisis un déclencheur dans la liste.",
+      "unknown_reaction": "Choisis une réaction dans la liste.",
+      "invalid_condition": "La condition est incomplète.",
+      "unknown_value": "La donnée {{value}} n'existe pas à cette étape.",
+      "other": "Cette étape n'est pas valide."
+    }
   }
 }
