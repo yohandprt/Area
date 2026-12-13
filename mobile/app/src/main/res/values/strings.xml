@@ -39,4 +39,10 @@
     <string name="load_failed">Could not load the data from the server</string>
     <string name="retry">Retry</string>
     <string name="back">Back</string>
+    <string name="workflows_title">My workflows</string>
+    <string name="workflows_empty">No workflow yet: create one from the website</string>
+    <string name="workflows_on">Enabled</string>
+    <string name="workflows_off">Disabled</string>
+    <string name="workflows_toggle_failed">The server refused the change: refresh the list and try again</string>
+    <string name="refresh">Refresh</string>
 </resources>

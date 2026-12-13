@@ -32,6 +32,7 @@ import com.area.mobile.server.AreaApi
 import com.area.mobile.server.ServerScreen
 import com.area.mobile.server.ServerSettings
 import com.area.mobile.services.ServicesScreen
+import com.area.mobile.workflows.WorkflowsScreen
 
 class MainActivity : ComponentActivity() {
     // Lance l'application
@@ -47,6 +48,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+enum class Page { HOME, SERVICES, WORKFLOWS }
 
 // Choisit l'écran à afficher
 @Composable
@@ -69,15 +72,18 @@ fun AreaApp(settings: ServerSettings, tokens: TokenStore) {
         else -> {
             val api = remember(url) { AreaApi(url, tokens = tokens, onLoggedOut = { loggedIn = false }) }
             val changeServer = { editingServer = true }
-            var showServices by remember(loggedIn) { mutableStateOf(false) }
-            BackHandler(enabled = loggedIn && showServices) { showServices = false }
-            if (loggedIn && showServices) {
-                ServicesScreen(api, onBack = { showServices = false })
+            var page by remember(loggedIn) { mutableStateOf(Page.HOME) }
+            BackHandler(enabled = loggedIn && page != Page.HOME) { page = Page.HOME }
+            val back = { page = Page.HOME }
+            if (loggedIn && page == Page.SERVICES) {
+                ServicesScreen(api, onBack = back)
+            } else if (loggedIn && page == Page.WORKFLOWS) {
+                WorkflowsScreen(api, onBack = back)
             } else if (loggedIn) {
                 HomeScreen(
                     api,
                     url,
-                    onServices = { showServices = true },
+                    onOpen = { page = it },
                     onLogout = { tokens.clear(); loggedIn = false },
                     onChangeServer = changeServer,
                 )
@@ -93,7 +99,7 @@ fun AreaApp(settings: ServerSettings, tokens: TokenStore) {
 fun HomeScreen(
     api: AreaApi,
     serverUrl: String,
-    onServices: () -> Unit,
+    onOpen: (Page) -> Unit,
     onLogout: () -> Unit,
     onChangeServer: () -> Unit,
 ) {
@@ -109,7 +115,10 @@ fun HomeScreen(
             Text(stringResource(R.string.welcome), style = MaterialTheme.typography.headlineMedium)
             email?.let { Text(stringResource(R.string.home_logged_in_as, it)) }
             Text(stringResource(R.string.server_current, serverUrl))
-            Button(onClick = onServices) {
+            Button(onClick = { onOpen(Page.WORKFLOWS) }) {
+                Text(stringResource(R.string.workflows_title))
+            }
+            OutlinedButton(onClick = { onOpen(Page.SERVICES) }) {
                 Text(stringResource(R.string.services_title))
             }
             OutlinedButton(onClick = onLogout) {

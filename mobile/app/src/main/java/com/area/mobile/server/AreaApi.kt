@@ -5,6 +5,7 @@ import com.area.mobile.auth.BearerInterceptor
 import com.area.mobile.auth.TokenAuthenticator
 import com.area.mobile.auth.TokenStore
 import com.area.mobile.api.apis.DefaultApi
+import com.area.mobile.api.apis.WorkflowsApi
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -30,6 +31,7 @@ class AreaApi(
 
     val default get() = DefaultApi(baseUrl, client)
     val auth get() = AuthApi(baseUrl, client)
+    val workflows get() = WorkflowsApi(baseUrl, client)
 
     companion object {
         val defaultHttp: OkHttpClient = OkHttpClient.Builder()

@@ -39,4 +39,10 @@
     <string name="load_failed">Impossible de charger les données du serveur</string>
     <string name="retry">Réessayer</string>
     <string name="back">Retour</string>
+    <string name="workflows_title">Mes workflows</string>
+    <string name="workflows_empty">Aucun workflow : créez-en un depuis le site web</string>
+    <string name="workflows_on">Activé</string>
+    <string name="workflows_off">Désactivé</string>
+    <string name="workflows_toggle_failed">Le serveur a refusé le changement : actualisez la liste puis réessayez</string>
+    <string name="refresh">Actualiser</string>
 </resources>
