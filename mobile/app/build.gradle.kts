@@ -28,6 +28,11 @@ android {
     }
 }
 
+// Fige les versions exactes (gradle.lockfile)
+dependencyLocking {
+    lockAllConfigurations()
+}
+
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.core.ktx)
