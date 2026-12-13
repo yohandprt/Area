@@ -70,6 +70,25 @@ select {
   letter-spacing: -0.015em;
 }
 
+.t-h2 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.t-h3 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.t-label {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
 .t-lead {
   font-size: 18px;
   line-height: 28px;
@@ -124,25 +143,33 @@ select {
 .i-alert-triangle { --i: url('./icons/alert-triangle.svg'); }
 .i-arrow-right { --i: url('./icons/arrow-right.svg'); }
 .i-check { --i: url('./icons/check.svg'); }
+.i-check-circle { --i: url('./icons/check-circle.svg'); }
 .i-chevron-down { --i: url('./icons/chevron-down.svg'); }
 .i-chevron-up { --i: url('./icons/chevron-up.svg'); }
+.i-circle-dashed { --i: url('./icons/circle-dashed.svg'); }
+.i-clock { --i: url('./icons/clock.svg'); }
 .i-compass { --i: url('./icons/compass.svg'); }
 .i-external { --i: url('./icons/external.svg'); }
 .i-eye { --i: url('./icons/eye.svg'); }
 .i-eye-off { --i: url('./icons/eye-off.svg'); }
 .i-globe { --i: url('./icons/globe.svg'); }
 .i-info { --i: url('./icons/info.svg'); }
+.i-loader { --i: url('./icons/loader.svg'); }
 .i-lock { --i: url('./icons/lock.svg'); }
 .i-log-out { --i: url('./icons/log-out.svg'); }
 .i-mail { --i: url('./icons/mail.svg'); }
 .i-mail-check { --i: url('./icons/mail-check.svg'); }
+.i-message { --i: url('./icons/message.svg'); }
 .i-monitor { --i: url('./icons/monitor.svg'); }
 .i-moon { --i: url('./icons/moon.svg'); }
+.i-play { --i: url('./icons/play.svg'); }
+.i-plug { --i: url('./icons/plug.svg'); }
 .i-refresh { --i: url('./icons/refresh.svg'); }
 .i-server { --i: url('./icons/server.svg'); }
 .i-sun { --i: url('./icons/sun.svg'); }
 .i-workflow { --i: url('./icons/workflow.svg'); }
 .i-x { --i: url('./icons/x.svg'); }
+.i-x-circle { --i: url('./icons/x-circle.svg'); }
 .i-zap { --i: url('./icons/zap.svg'); }
 
 /* Mise en page */
@@ -154,6 +181,15 @@ select {
 .hstack {
   display: flex;
   align-items: center;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
 }
 
 .g4 { gap: 4px; }
@@ -170,6 +206,26 @@ select {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Icône qui tourne (chargement). */
+.spin {
+  animation: ar-spin 0.9s linear infinite;
+}
+
+@keyframes ar-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ar-fade {
+  from { opacity: 0; }
+}
+
+@keyframes ar-slide {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
   }
 }
 
