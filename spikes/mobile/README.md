@@ -32,7 +32,7 @@ Sur un téléphone branché en USB (débogage USB activé, visible dans `adb dev
 
 ```bash
 cd flutter && flutter run
-cd kotlin && ./gradlew installDebug
+cd kotlin && gradle installDebug
 cd react-native && npx react-native run-android
 ```
 

@@ -34,9 +34,9 @@ for spike in "${SPIKES[@]}"; do
             [ "$status" = OK ] && { flutter build apk --release || status="ECHEC (build)"; }
             apk=build/app/outputs/flutter-apk/app-release.apk ;;
         kotlin)
-            [ $CLEAN -eq 1 ] && ./gradlew -q clean
-            ./gradlew -q testReleaseUnitTest || status="ECHEC (tests)"
-            [ "$status" = OK ] && { ./gradlew -q assembleRelease || status="ECHEC (build)"; }
+            [ $CLEAN -eq 1 ] && gradle -q clean
+            gradle -q testReleaseUnitTest || status="ECHEC (tests)"
+            [ "$status" = OK ] && { gradle -q assembleRelease || status="ECHEC (build)"; }
             apk=app/build/outputs/apk/release/app-release.apk ;;
         react-native)
             [ $CLEAN -eq 1 ] && (cd android && ./gradlew -q clean)

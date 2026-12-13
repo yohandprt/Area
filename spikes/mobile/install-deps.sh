@@ -36,7 +36,7 @@ export ANDROID_HOME PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/p
 yes | sdkmanager --licenses >/dev/null || true
 sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
-echo "=== Gradle $GRADLE_VERSION (wrapper du spike Kotlin) ==="
+echo "=== Gradle $GRADLE_VERSION (build du spike Kotlin) ==="
 if [ ! -d "$HOME/.sdkman" ]; then
     curl -s "https://get.sdkman.io?rcupdate=true" | bash
 fi
