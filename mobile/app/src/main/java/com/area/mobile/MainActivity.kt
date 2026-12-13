@@ -2,12 +2,14 @@ package com.area.mobile
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -29,6 +31,7 @@ import com.area.mobile.auth.currentEmail
 import com.area.mobile.server.AreaApi
 import com.area.mobile.server.ServerScreen
 import com.area.mobile.server.ServerSettings
+import com.area.mobile.services.ServicesScreen
 
 class MainActivity : ComponentActivity() {
     // Lance l'application
@@ -66,8 +69,18 @@ fun AreaApp(settings: ServerSettings, tokens: TokenStore) {
         else -> {
             val api = remember(url) { AreaApi(url, tokens = tokens, onLoggedOut = { loggedIn = false }) }
             val changeServer = { editingServer = true }
-            if (loggedIn) {
-                HomeScreen(api, url, onLogout = { tokens.clear(); loggedIn = false }, onChangeServer = changeServer)
+            var showServices by remember(loggedIn) { mutableStateOf(false) }
+            BackHandler(enabled = loggedIn && showServices) { showServices = false }
+            if (loggedIn && showServices) {
+                ServicesScreen(api, onBack = { showServices = false })
+            } else if (loggedIn) {
+                HomeScreen(
+                    api,
+                    url,
+                    onServices = { showServices = true },
+                    onLogout = { tokens.clear(); loggedIn = false },
+                    onChangeServer = changeServer,
+                )
             } else {
                 LoginScreen(api, tokens, onLoggedIn = { loggedIn = true }, onChangeServer = changeServer)
             }
@@ -77,7 +90,13 @@ fun AreaApp(settings: ServerSettings, tokens: TokenStore) {
 
 // Accueil de l'utilisateur connecté
 @Composable
-fun HomeScreen(api: AreaApi, serverUrl: String, onLogout: () -> Unit, onChangeServer: () -> Unit) {
+fun HomeScreen(
+    api: AreaApi,
+    serverUrl: String,
+    onServices: () -> Unit,
+    onLogout: () -> Unit,
+    onChangeServer: () -> Unit,
+) {
     var email by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(api) { email = currentEmail(api) }
 
@@ -90,6 +109,9 @@ fun HomeScreen(api: AreaApi, serverUrl: String, onLogout: () -> Unit, onChangeSe
             Text(stringResource(R.string.welcome), style = MaterialTheme.typography.headlineMedium)
             email?.let { Text(stringResource(R.string.home_logged_in_as, it)) }
             Text(stringResource(R.string.server_current, serverUrl))
+            Button(onClick = onServices) {
+                Text(stringResource(R.string.services_title))
+            }
             OutlinedButton(onClick = onLogout) {
                 Text(stringResource(R.string.home_logout))
             }

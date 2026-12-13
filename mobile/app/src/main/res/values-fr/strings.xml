@@ -32,4 +32,11 @@
     <string name="auth_error_invalid_input">Format de l\'email ou du mot de passe invalide</string>
     <string name="home_logged_in_as">Connecté en tant que %1$s</string>
     <string name="home_logout">Se déconnecter</string>
+    <string name="services_title">Services</string>
+    <string name="services_actions">Actions (déclencheurs)</string>
+    <string name="services_reactions">Réactions</string>
+    <string name="services_needs_account">Nécessite un compte connecté depuis le site web</string>
+    <string name="load_failed">Impossible de charger les données du serveur</string>
+    <string name="retry">Réessayer</string>
+    <string name="back">Retour</string>
 </resources>
