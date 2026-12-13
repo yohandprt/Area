@@ -169,6 +169,7 @@ select {
 .i-refresh { --i: url('./icons/refresh.svg'); }
 .i-save { --i: url('./icons/save.svg'); }
 .i-server { --i: url('./icons/server.svg'); }
+.i-split { --i: url('./icons/split.svg'); }
 .i-sun { --i: url('./icons/sun.svg'); }
 .i-trash { --i: url('./icons/trash.svg'); }
 .i-workflow { --i: url('./icons/workflow.svg'); }

@@ -221,6 +221,7 @@
     "addStep": "Ajouter une étape",
     "nextStepTitle": "Prochaine étape :",
     "nextStepText": "ajoute une réaction, puis clique sur « Enregistrer » : ton workflow tournera tout seul sur le serveur.",
+    "nextStepSave": "clique sur « Enregistrer » : ton workflow tournera tout seul sur le serveur.",
     "insertAfter": "Insérer une réaction après l'étape {{number}}",
     "removeTrigger": "Supprimer le déclencheur",
     "removeStep": "Supprimer l'étape {{number}}",
@@ -239,6 +240,40 @@
       "invalid_condition": "La condition est incomplète.",
       "unknown_value": "La donnée {{value}} n'existe pas à cette étape.",
       "other": "Cette étape n'est pas valide."
+    },
+    "condition": {
+      "label": "Condition",
+      "choose": "Choisis quand continuer",
+      "if": "Si",
+      "value": "Valeur",
+      "pickValue": "Choisis une donnée",
+      "operator": "Comparaison",
+      "op": {
+        "is_one_of": "est dans",
+        "is_not_one_of": "n'est pas dans"
+      },
+      "list": "Liste",
+      "listHint": "Appuie sur Entrée après chaque valeur.",
+      "removeValue": "Retirer {{value}}",
+      "remove": "Supprimer la condition",
+      "summary_is_one_of": "Si « {{value}} » est {{list}}",
+      "summary_is_not_one_of": "Si « {{value}} » n'est pas {{list}}",
+      "example": "Exemple avec la valeur d'aujourd'hui : « {{value}} » {{operator}} {{list}}"
+    },
+    "branch": {
+      "yes": "Si oui",
+      "no": "Si non"
+    },
+    "branchEmpty": "Aucune réaction : le workflow s'arrête là.",
+    "addReaction": "Ajouter une réaction",
+    "values": {
+      "monday": "lundi",
+      "tuesday": "mardi",
+      "wednesday": "mercredi",
+      "thursday": "jeudi",
+      "friday": "vendredi",
+      "saturday": "samedi",
+      "sunday": "dimanche"
     }
   }
 }

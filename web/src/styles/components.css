@@ -661,3 +661,94 @@
     width: 100%;
   }
 }
+
+/* Liste déroulante : flèche dessinée, la flèche du navigateur est masquée. */
+.select {
+  position: relative;
+  display: block;
+}
+
+.select > select {
+  padding-right: 40px;
+  color: var(--text);
+  appearance: none;
+  cursor: pointer;
+}
+
+.select::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  background: var(--text-2);
+  mask: url('./icons/chevron-down.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Case à cocher. */
+.check {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid var(--border-input);
+  border-radius: 6px;
+  background: var(--surface);
+  appearance: none;
+  cursor: pointer;
+}
+
+.check::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  mask: url('./icons/check.svg') center / contain no-repeat;
+  opacity: 0;
+}
+
+.check:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.check:checked::after {
+  opacity: 1;
+}
+
+/* Valeur dans une liste libre, avec son bouton pour la retirer. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 2px 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pill-x {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.pill-x:hover {
+  background: var(--surface-3);
+  color: var(--text);
+}

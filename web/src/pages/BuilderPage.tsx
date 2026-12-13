@@ -1,12 +1,27 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { api } from '../api/client'
 import type { components } from '../api/schema'
+import ConditionEditor from '../builder/ConditionEditor'
 import ErrorSummary from '../builder/ErrorSummary'
 import Guide from '../builder/Guide'
 import StepEditor from '../builder/StepEditor'
-import { type Step, draftSteps, newDraft, newStep, toRequest } from '../builder/draft'
+import {
+  type Draft,
+  type Kind,
+  type Lane,
+  type Step,
+  addCondition,
+  draftOrder,
+  insertStep,
+  newDraft,
+  newStep,
+  removeCondition,
+  removeStep,
+  replaceStep,
+  toRequest,
+} from '../builder/draft'
 import type { WorkflowError } from '../builder/errors'
 import Help from '../components/Help'
 import Toast from '../components/Toast'
@@ -14,6 +29,8 @@ import { useCatalog } from '../services'
 
 // Le dernier enregistrement : l'id donné par le serveur, et le corps envoyé pour savoir s'il y a des changements.
 type Saved = { id: number; body: string; at: Date }
+
+const BRANCHES = ['yes', 'no'] as const
 
 function SaveButton({ saving, disabled, onSave }: { saving: boolean; disabled: boolean; onSave: () => void }) {
   const { t } = useTranslation()
@@ -43,37 +60,42 @@ export default function BuilderPage() {
     if (focus) document.getElementById(focus.id)?.focus()
   }, [focus])
 
-  const steps = draftSteps(draft)
+  const order = draftOrder(draft)
+  const indexOf = (id: number) => order.findIndex((entry) => entry.id === id)
+  const errorsOf = (id: number) => errors.filter((error) => error.node !== null && order[error.node]?.id === id)
   const body = services && toRequest(draft, services)
   const dirty = !saved || JSON.stringify(body) !== saved.body
-  const hasReaction = draft.reactions.some((step) => step.name)
+  const hasReaction = [...draft.reactions, ...draft.yes, ...draft.no].some((step) => step.name)
   const guideStep = !draft.trigger.name ? 0 : !hasReaction ? 1 : dirty ? 2 : 3
   const canSave = !saving && dirty && draft.trigger.service !== ''
 
   // Une étape modifiée perd ses erreurs : l'utilisateur est en train de la corriger.
-  function changeStep(index: number, step: Step) {
-    setErrors(errors.filter((error) => error.node !== index))
-    if (index === 0) return setDraft({ ...draft, trigger: step })
-    setDraft({ ...draft, reactions: draft.reactions.map((reaction, i) => (i === index - 1 ? step : reaction)) })
+  function change(id: number, next: Draft) {
+    setErrors(errors.filter((error) => error.node === null || order[error.node]?.id !== id))
+    setDraft(next)
   }
 
   // Ajouter ou retirer une étape décale les positions : les erreurs affichées ne correspondent plus.
-  function insertReaction(position: number) {
-    const step = newStep()
+  function restructure(next: Draft, focusId: number) {
     setErrors([])
-    setDraft({ ...draft, reactions: draft.reactions.toSpliced(position, 0, step) })
-    setFocus({ id: `step-${step.id}` })
+    setDraft(next)
+    setFocus({ id: `step-${focusId}` })
   }
 
-  function removeStep(index: number) {
-    setErrors([])
-    if (index === 0) {
-      const trigger = newStep()
-      setDraft({ ...draft, trigger })
-      return setFocus({ id: `step-${trigger.id}` })
-    }
-    setDraft({ ...draft, reactions: draft.reactions.toSpliced(index - 1, 1) })
-    setFocus({ id: `step-${steps[index - 1].step.id}` })
+  function insert(lane: Lane, position: number) {
+    const step = newStep()
+    restructure(insertStep(draft, lane, position, step), step.id)
+  }
+
+  // Après une suppression, le focus va sur l'étape d'avant (ou sur le déclencheur vidé).
+  function remove(id: number) {
+    const next = draft.condition?.id === id ? removeCondition(draft) : removeStep(draft, id)
+    restructure(next, id === draft.trigger.id ? next.trigger.id : order[indexOf(id) - 1].id)
+  }
+
+  function addConditionStep() {
+    const next = addCondition(draft)
+    restructure(next, next.condition?.id ?? draft.trigger.id)
   }
 
   // Crée le workflow (POST), puis le met à jour (PUT). Un refus 400 liste les erreurs par étape.
@@ -136,6 +158,90 @@ export default function BuilderPage() {
     return <span className="saved">{t('builder.notSaved')}</span>
   }
 
+  if (!services) {
+    return failed ? (
+      <div className="bbody">
+        <Help icon="alert-circle" title={t('services.error')} text={t('auth.help.unknown')}>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={retry}>
+            <span className="i i-refresh" aria-hidden="true" />
+            {t('services.retry')}
+          </button>
+        </Help>
+      </div>
+    ) : null
+  }
+
+  const editor = (step: Step, kind: Kind) => (
+    <StepEditor
+      kind={kind}
+      number={indexOf(step.id) + 1}
+      step={step}
+      services={services}
+      connected={connected}
+      errors={errorsOf(step.id)}
+      onChange={(next) => change(step.id, replaceStep(draft, next))}
+      onRemove={() => remove(step.id)}
+    />
+  )
+
+  // Le « + » entre deux étapes : insère une réaction juste après l'étape « afterId ».
+  const addDot = (afterId: number, onInsert: () => void) => (
+    <div className="step gap-add">
+      <div className="step-rail">
+        <button type="button" className="add-dot" aria-label={t('builder.insertAfter', { number: indexOf(afterId) + 1 })} onClick={onInsert}>
+          <span className="i i-14 i-plus" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  )
+
+  // Les réactions d'une liste, chacune précédée d'un « + » (sauf la première d'une branche).
+  const lane = (name: Lane, previousId?: number) =>
+    draft[name].map((step, index) => {
+      const before = index > 0 ? draft[name][index - 1].id : previousId
+      return (
+        <Fragment key={step.id}>
+          {before !== undefined && addDot(before, () => insert(name, index))}
+          {editor(step, 'reactions')}
+        </Fragment>
+      )
+    })
+
+  const branches = (
+    <div className="branches">
+      {BRANCHES.map((branch) => (
+        <fieldset key={branch} className="branch">
+          <legend className="branch-head">
+            <span className={`branch-tag ${branch}`}>
+              <span className={`i i-14 i-${branch === 'yes' ? 'check' : 'x'}`} aria-hidden="true" />
+              {t(`builder.branch.${branch}`)}
+            </span>
+            {draft[branch].length > 0 && <span className="t-small t-2">{t('builder.reactionsCount', { count: draft[branch].length })}</span>}
+          </legend>
+          {draft[branch].length === 0 ? (
+            <div className="branch-empty">
+              <span>{t('builder.branchEmpty')}</span>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => insert(branch, 0)}>
+                <span className="i i-plus" aria-hidden="true" />
+                {t('builder.addReaction')}
+              </button>
+            </div>
+          ) : (
+            <>
+              {lane(branch)}
+              <div className="branch-add">
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => insert(branch, draft[branch].length)}>
+                  <span className="i i-plus" aria-hidden="true" />
+                  {t('builder.addReaction')}
+                </button>
+              </div>
+            </>
+          )}
+        </fieldset>
+      ))}
+    </div>
+  )
+
   return (
     <>
       <header className="bhead">
@@ -167,60 +273,47 @@ export default function BuilderPage() {
       </header>
       <div className="bbody">
         <Guide current={guideStep} />
-        {failed && (
-          <Help icon="alert-circle" title={t('services.error')} text={t('auth.help.unknown')}>
-            <button type="button" className="btn btn-secondary btn-sm" onClick={retry}>
-              <span className="i i-refresh" aria-hidden="true" />
-              {t('services.retry')}
-            </button>
-          </Help>
-        )}
         {saveFailed && <Help icon="alert-circle" title={t('builder.saveFailed')} text={t('auth.help.unknown')} />}
-        {services && errors.length > 0 && <ErrorSummary draft={draft} services={services} errors={errors} />}
-        {services &&
-          steps.map(({ kind, step }, index) => (
-            <div key={step.id} className="stack">
-              {index > 0 && (
-                <div className="step gap-add">
-                  <div className="step-rail">
-                    <button
-                      type="button"
-                      className="add-dot"
-                      aria-label={t('builder.insertAfter', { number: index })}
-                      onClick={() => insertReaction(index - 1)}
-                    >
-                      <span className="i i-14 i-plus" aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-              )}
-              <StepEditor
-                kind={kind}
-                number={index + 1}
-                step={step}
-                services={services}
-                connected={connected}
-                errors={errors.filter((error) => error.node === index)}
-                onChange={(changed) => changeStep(index, changed)}
-                onRemove={() => removeStep(index)}
-              />
-            </div>
-          ))}
+        {errors.length > 0 && <ErrorSummary order={order} services={services} errors={errors} />}
+        {editor(draft.trigger, 'actions')}
+        {lane('reactions', draft.trigger.id)}
+        {draft.condition && (
+          <>
+            {addDot(draft.reactions.at(-1)?.id ?? draft.trigger.id, () => insert('reactions', draft.reactions.length))}
+            <ConditionEditor
+              condition={draft.condition}
+              number={indexOf(draft.condition.id) + 1}
+              trigger={draft.trigger}
+              services={services}
+              errors={errorsOf(draft.condition.id)}
+              onChange={(condition) => change(condition.id, { ...draft, condition })}
+              onRemove={() => draft.condition && remove(draft.condition.id)}
+            >
+              {branches}
+            </ConditionEditor>
+          </>
+        )}
         <div className="step step-end">
           <div className="step-rail" />
           {draft.trigger.name ? (
             <div className="stack g12">
-              <div className="end-row">
-                <span className="t-label">{t('builder.addStep')}</span>
-                <button type="button" className="btn btn-secondary btn-sm" onClick={() => insertReaction(draft.reactions.length)}>
-                  <span className="i i-play" aria-hidden="true" />
-                  {t('builder.reaction')}
-                </button>
-              </div>
+              {!draft.condition && (
+                <div className="end-row">
+                  <span className="t-label">{t('builder.addStep')}</span>
+                  <button type="button" className="btn btn-secondary btn-sm" onClick={() => insert('reactions', draft.reactions.length)}>
+                    <span className="i i-play" aria-hidden="true" />
+                    {t('builder.reaction')}
+                  </button>
+                  <button type="button" className="btn btn-secondary btn-sm" onClick={addConditionStep}>
+                    <span className="i i-split" aria-hidden="true" />
+                    {t('builder.condition.label')}
+                  </button>
+                </div>
+              )}
               <p className="coach">
                 <span className="i i-14 i-save" aria-hidden="true" />
                 <span>
-                  <strong>{t('builder.nextStepTitle')}</strong> {t('builder.nextStepText')}
+                  <strong>{t('builder.nextStepTitle')}</strong> {t(hasReaction ? 'builder.nextStepSave' : 'builder.nextStepText')}
                 </span>
               </p>
             </div>

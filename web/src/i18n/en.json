@@ -232,6 +232,7 @@
     "addStep": "Add a step",
     "nextStepTitle": "Next step:",
     "nextStepText": "add a reaction, then click “Save”: your workflow will run on its own on the server.",
+    "nextStepSave": "click “Save”: your workflow will run on its own on the server.",
     "insertAfter": "Insert a reaction after step {{number}}",
     "removeTrigger": "Delete the trigger",
     "removeStep": "Delete step {{number}}",
@@ -250,6 +251,40 @@
       "invalid_condition": "The condition is incomplete.",
       "unknown_value": "The data {{value}} doesn't exist at this step.",
       "other": "This step is not valid."
+    },
+    "condition": {
+      "label": "Condition",
+      "choose": "Choose when to go on",
+      "if": "If",
+      "value": "Value",
+      "pickValue": "Choose some data",
+      "operator": "Comparison",
+      "op": {
+        "is_one_of": "is in",
+        "is_not_one_of": "is not in"
+      },
+      "list": "List",
+      "listHint": "Press Enter after each value.",
+      "removeValue": "Remove {{value}}",
+      "remove": "Delete the condition",
+      "summary_is_one_of": "If “{{value}}” is {{list}}",
+      "summary_is_not_one_of": "If “{{value}}” is not {{list}}",
+      "example": "Example with today's value: “{{value}}” {{operator}} {{list}}"
+    },
+    "branch": {
+      "yes": "If yes",
+      "no": "If no"
+    },
+    "branchEmpty": "No reaction: the workflow stops here.",
+    "addReaction": "Add a reaction",
+    "values": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
     }
   }
 }

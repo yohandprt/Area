@@ -363,6 +363,164 @@ fieldset.stack > legend {
   color: var(--accent-text);
 }
 
+/* Colonne de droite d'une étape : sa carte, puis les branches pour une condition. */
+.step-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Condition : « Si [valeur] », puis [comparaison] [liste]. */
+.cond-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.cond-grid .c-val {
+  grid-column: 2 / span 2;
+}
+
+.cond-grid .c-op {
+  grid-column: 2;
+}
+
+.cond-si {
+  display: flex;
+  align-self: end;
+  align-items: center;
+  height: 42px;
+  font-weight: 600;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.check-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.check-chip:has(:checked) {
+  border-color: var(--accent);
+  background: var(--accent-subtle);
+}
+
+.tags-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+  min-height: 42px;
+  padding: 6px;
+}
+
+.tags-field:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--focus);
+}
+
+.tags-field input {
+  flex: 1;
+  min-width: 80px;
+  height: 26px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+}
+
+/* Branches « si oui » et « si non » sous la condition. */
+.branches {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.branch {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg);
+}
+
+/* La légende flotte pour se placer dans le cadre, pas sur sa bordure. */
+.branch-head {
+  float: left;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 12px;
+}
+
+.branch-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.branch-tag.yes {
+  border: 1px solid var(--success-border);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.branch-tag.no {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.branch-head + * {
+  clear: both;
+}
+
+.branch .step {
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 12px;
+}
+
+.branch-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.branch-add {
+  padding-top: 12px;
+}
+
 /* Bandeaux au-dessus des étapes (erreurs d'enregistrement, serveur injoignable). */
 .bbody > .help {
   margin-bottom: 24px;
@@ -465,6 +623,30 @@ fieldset.stack > legend {
 
   .bname-input {
     font-size: 16px;
+  }
+
+  .cond-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cond-grid > * {
+    grid-column: auto !important;
+  }
+
+  .cond-si {
+    height: auto;
+  }
+
+  .branch {
+    padding: 8px;
+  }
+
+  .branch .step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .branch .step-rail {
+    display: none;
   }
 
   .unsaved .long,
