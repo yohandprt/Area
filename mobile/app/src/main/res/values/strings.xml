@@ -2,4 +2,34 @@
 <resources>
     <string name="app_name">AREA</string>
     <string name="welcome">Welcome to AREA</string>
+    <string name="server_title">Server address</string>
+    <string name="server_help">Enter the address of the AREA server, for example the IP address of the computer running it on your Wi-Fi network. On the phone, localhost means the phone itself.</string>
+    <string name="server_url_label">Server address</string>
+    <string name="server_save">Test and save</string>
+    <string name="server_checking">Testing…</string>
+    <string name="server_current">Server: %1$s</string>
+    <string name="server_change">Change server</string>
+    <string name="ping_ok">Connected to the server</string>
+    <string name="ping_invalid_url">Invalid address: it must start with http:// or https:// and contain only the host and port</string>
+    <string name="ping_unexpected">The server gave an unexpected answer</string>
+    <string name="ping_unreachable">Server unreachable: check the address and that the phone is on the same network</string>
+    <string name="auth_login_title">Sign in</string>
+    <string name="auth_register_title">Create an account</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_password_hint">At least 8 characters</string>
+    <string name="auth_login">Sign in</string>
+    <string name="auth_register">Create the account</string>
+    <string name="auth_to_register">No account yet? Create one</string>
+    <string name="auth_to_login">Already have an account? Sign in</string>
+    <string name="auth_missing_fields">Enter your email and password</string>
+    <string name="auth_password_too_short">The password must contain at least 8 characters</string>
+    <string name="auth_registered">Account created: open the confirmation email we sent you, then sign in</string>
+    <string name="auth_error_credentials">Wrong email or password</string>
+    <string name="auth_error_not_confirmed">Your email is not confirmed yet: open the confirmation email we sent you</string>
+    <string name="auth_error_email_taken">An account already exists with this email</string>
+    <string name="auth_error_too_many">Too many attempts: wait a moment and try again</string>
+    <string name="auth_error_invalid_input">Invalid email or password format</string>
+    <string name="home_logged_in_as">Signed in as %1$s</string>
+    <string name="home_logout">Sign out</string>
 </resources>

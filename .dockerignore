@@ -1,0 +1,11 @@
+# Seul le build de l'APK part de la racine
+*
+!mobile
+!docs/api/openapi.json
+mobile/.gradle
+mobile/build
+mobile/app/build
+mobile/local.properties
+mobile/.idea
+mobile/**/*.iml
+mobile/.kotlin
