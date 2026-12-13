@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { api } from './api/client'
 import type { components } from './api/schema'
 
 export type Service = components['schemas']['ServiceInfo']
@@ -22,4 +24,41 @@ export function useServiceText() {
   const { t } = useTranslation()
   return (service: string, key: string, fallback: string) =>
     t(`services.items.${service}.${key}`, { defaultValue: fallback })
+}
+
+// Charge les services du serveur (/about.json) et les comptes connectés (/oauth/subscriptions).
+export function useCatalog() {
+  const [services, setServices] = useState<Service[]>()
+  const [connected, setConnected] = useState<string[]>([])
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+
+  useEffect(() => {
+    Promise.all([api.GET('/about.json'), api.GET('/oauth/subscriptions')])
+      .then(([about, subscriptions]) => {
+        if (!about.data || !subscriptions.data) return setFailed(true)
+        setServices(about.data.server.services)
+        setConnected(subscriptions.data.map((subscription) => subscription.service))
+      })
+      .catch(() => setFailed(true))
+  }, [attempt])
+
+  // Relit les comptes connectés ; renvoie la liste, ou undefined si le serveur ne répond pas.
+  async function refreshConnected() {
+    try {
+      const { data } = await api.GET('/oauth/subscriptions')
+      const accounts = data?.map((subscription) => subscription.service)
+      if (accounts) setConnected(accounts)
+      return accounts
+    } catch {
+      return undefined
+    }
+  }
+
+  function retry() {
+    setFailed(false)
+    setAttempt(attempt + 1)
+  }
+
+  return { services, connected, failed, retry, refreshConnected }
 }

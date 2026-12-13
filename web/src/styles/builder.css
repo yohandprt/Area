@@ -1,0 +1,710 @@
+/* Builder de workflow (maquette « Builder ») : une liste d'étapes reliées par une ligne. */
+
+/* En-tête collant : retour, nom du workflow, état d'enregistrement. */
+.bhead {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.bname {
+  display: flex;
+  flex: 1 1 280px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bname-input {
+  flex: 1;
+  min-width: 0;
+  max-width: 420px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.bname-input:hover {
+  border-color: var(--border-strong);
+}
+
+.bname-input:focus-visible {
+  outline-offset: 1px;
+}
+
+.saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.unsaved {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--warning);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.unsaved .short {
+  display: none;
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.b-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Barre du bas sur téléphone, à la place des boutons de l'en-tête. */
+.mbar {
+  display: none;
+}
+
+.bbody {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 40px 96px;
+}
+
+/* Une étape : son numéro sur le rail à gauche, sa carte à droite. */
+.step {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 16px;
+}
+
+.step-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin-top: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-num.is-trigger {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.step-num.is-error {
+  border-color: var(--error);
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+/* Une étape reçoit le focus quand on l'ajoute ou qu'on supprime la suivante. */
+.step:focus-visible {
+  outline-offset: 4px;
+  border-radius: 18px;
+}
+
+.step-line {
+  flex: 1;
+  width: 2px;
+  min-height: 12px;
+  margin-top: 6px;
+  background: var(--border-strong);
+}
+
+.scard {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.scard.is-error {
+  border-color: var(--error);
+  box-shadow: 0 0 0 1px var(--error);
+  animation: ar-shake 0.4s ease-out both;
+}
+
+.shead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 12px 12px 12px 16px;
+}
+
+.shead-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.s-eyebrow {
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.s-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+  color: var(--error);
+}
+
+.s-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+
+.s-title {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.sbody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.sbody .input {
+  height: 42px;
+}
+
+.sbody .label .opt {
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+/* Pastille de service mise en avant (étape pas encore choisie). */
+.svc.is-accent {
+  border-color: var(--accent-subtle-border);
+  background: var(--accent-subtle);
+  color: var(--accent-on-subtle);
+}
+
+/* Choix du service : une grille de boutons. */
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr));
+  gap: 8px;
+}
+
+.svc-pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s var(--ease);
+}
+
+.svc-pick:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-input);
+  background: var(--surface-2);
+}
+
+.svc-pick small {
+  display: block;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+/* Choix de l'action : des cartes avec un bouton radio. */
+.fgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.choice:hover {
+  background: var(--surface-2);
+}
+
+.choice:has(:checked) {
+  border-color: var(--accent);
+  background: var(--accent-subtle);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.choice-title {
+  font-weight: 500;
+}
+
+.radio {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  border: 1.5px solid var(--border-input);
+  border-radius: 50%;
+  background: var(--surface);
+  appearance: none;
+  cursor: pointer;
+}
+
+.radio:checked {
+  border: 5px solid var(--accent);
+}
+
+fieldset.stack {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset.stack > legend {
+  margin-bottom: 8px;
+}
+
+/* Ligne pointillée en bas de la liste (ajouter une étape, ou ce qui viendra ensuite). */
+.end-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px dashed var(--border-input);
+  border-radius: 16px;
+}
+
+/* Entre deux étapes : un bouton rond pour insérer une réaction à cet endroit. */
+.gap-add {
+  height: 44px;
+}
+
+.add-dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: auto 0;
+  padding: 0;
+  border: 1px dashed var(--border-input);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.add-dot:hover {
+  transform: rotate(90deg) scale(1.08);
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--surface);
+  color: var(--accent-text);
+}
+
+/* Colonne de droite d'une étape : sa carte, puis les branches pour une condition. */
+.step-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Condition : « Si [valeur] », puis [comparaison] [liste]. */
+.cond-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.cond-grid .c-val {
+  grid-column: 2 / span 2;
+}
+
+.cond-grid .c-op {
+  grid-column: 2;
+}
+
+.cond-si {
+  display: flex;
+  align-self: end;
+  align-items: center;
+  height: 42px;
+  font-weight: 600;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.check-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.check-chip:has(:checked) {
+  border-color: var(--accent);
+  background: var(--accent-subtle);
+}
+
+.tags-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+  min-height: 42px;
+  padding: 6px;
+}
+
+.tags-field:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--focus);
+}
+
+.tags-field input {
+  flex: 1;
+  min-width: 80px;
+  height: 26px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+}
+
+/* Branches « si oui » et « si non » sous la condition. */
+.branches {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.branch {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg);
+}
+
+/* La légende flotte pour se placer dans le cadre, pas sur sa bordure. */
+.branch-head {
+  float: left;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 12px;
+}
+
+.branch-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.branch-tag.yes {
+  border: 1px solid var(--success-border);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.branch-tag.no {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.branch-head + * {
+  clear: both;
+}
+
+.branch .step {
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 12px;
+}
+
+.branch-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.branch-add {
+  padding-top: 12px;
+}
+
+/* Bandeaux au-dessus des étapes (erreurs d'enregistrement, serveur injoignable). */
+.bbody > .help {
+  margin-bottom: 24px;
+}
+
+.err-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.err-list a {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Guide « Ton workflow en 3 temps ». */
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 20px 22px;
+  border: 1px solid var(--accent-subtle-border);
+  border-radius: 20px;
+  background: radial-gradient(500px 160px at 0% 0%, var(--accent-subtle), transparent 75%), var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.guide-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 10px;
+}
+
+.guide-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.guide-step.done {
+  color: var(--text);
+}
+
+.guide-step[aria-current='step'] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.guide-tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--border-input);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.guide-step.done .guide-tick {
+  border-color: var(--success);
+  background: var(--success);
+  color: #fff;
+}
+
+.guide-step[aria-current='step'] .guide-tick {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  animation: ar-halo 2.4s ease-in-out infinite;
+}
+
+@container app (max-width: 760px) {
+  .bhead {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .bname-input {
+    font-size: 16px;
+  }
+
+  .cond-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cond-grid > * {
+    grid-column: auto !important;
+  }
+
+  .cond-si {
+    height: auto;
+  }
+
+  .branch {
+    padding: 8px;
+  }
+
+  .branch .step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .branch .step-rail {
+    display: none;
+  }
+
+  .unsaved .long,
+  .b-actions {
+    display: none;
+  }
+
+  .unsaved .short {
+    display: inline;
+  }
+
+  .s-tools .btn-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mbar {
+    position: sticky;
+    bottom: 0;
+    z-index: 12;
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    border-radius: 20px 20px 0 0;
+    background: var(--surface);
+  }
+
+  .mbar .btn {
+    flex: 1;
+  }
+
+  /* Le builder prend tout l'écran : sa barre « Enregistrer » remplace les onglets. */
+  .app:has(.mbar) .tabbar {
+    display: none;
+  }
+
+  .bbody {
+    padding: 16px 12px 32px;
+  }
+
+  .step {
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+}
+
+.step-end {
+  padding-top: 16px;
+}
+
+.svc-sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+}
+
+.svc-sm .i {
+  width: 16px;
+  height: 16px;
+}

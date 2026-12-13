@@ -12,4 +12,6 @@ i18n.use(initReactI18next).init({
   lng: 'fr',
   fallbackLng: 'fr',
   resources: { fr: { translation: fr }, en: { translation: en } },
+  // React échappe déjà le texte affiché : sans ça, une apostrophe dans une valeur s'afficherait « &#39; ».
+  interpolation: { escapeValue: false },
 })

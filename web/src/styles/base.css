@@ -141,6 +141,7 @@ select {
 
 .i-alert-circle { --i: url('./icons/alert-circle.svg'); }
 .i-alert-triangle { --i: url('./icons/alert-triangle.svg'); }
+.i-arrow-left { --i: url('./icons/arrow-left.svg'); }
 .i-arrow-right { --i: url('./icons/arrow-right.svg'); }
 .i-check { --i: url('./icons/check.svg'); }
 .i-check-circle { --i: url('./icons/check-circle.svg'); }
@@ -164,9 +165,13 @@ select {
 .i-moon { --i: url('./icons/moon.svg'); }
 .i-play { --i: url('./icons/play.svg'); }
 .i-plug { --i: url('./icons/plug.svg'); }
+.i-plus { --i: url('./icons/plus.svg'); }
 .i-refresh { --i: url('./icons/refresh.svg'); }
+.i-save { --i: url('./icons/save.svg'); }
 .i-server { --i: url('./icons/server.svg'); }
+.i-split { --i: url('./icons/split.svg'); }
 .i-sun { --i: url('./icons/sun.svg'); }
+.i-trash { --i: url('./icons/trash.svg'); }
 .i-workflow { --i: url('./icons/workflow.svg'); }
 .i-x { --i: url('./icons/x.svg'); }
 .i-x-circle { --i: url('./icons/x-circle.svg'); }
