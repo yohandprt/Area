@@ -17,6 +17,7 @@ export TOKEN_ENCRYPTION_KEY=$(python -c "import base64, os; print(base64.urlsafe
 Le serveur écoute sur le port 8080, ou sur celui de la variable `PORT`. Ensuite :
 
 - http://localhost:8080/ping répond `{"status": "ok"}` ;
+- http://localhost:8080/health donne l'état de chaque dépendance (base, hooks, Google, Discord) : `200` si les dépendances requises vont bien, `503` sinon. Il répond en moins d'une seconde, sans secret ni détail d'erreur ;
 - http://localhost:8080/openapi.json donne la description OpenAPI ;
 - http://localhost:8080/docs affiche la page Swagger.
 
@@ -29,7 +30,7 @@ docker build -t area-server .
 docker run -p 8080:8080 -e DATABASE_URL=postgresql+psycopg://area:area@host.docker.internal:5432/area area-server
 ```
 
-Au démarrage, le conteneur applique les migrations (`alembic upgrade head`), puis lance le serveur. Il a besoin de `DATABASE_URL` pour joindre PostgreSQL, et vérifie lui-même qu'il répond sur `/ping` (état `healthy` dans `docker ps`).
+Au démarrage, le conteneur applique les migrations (`alembic upgrade head`), puis lance le serveur. Il a besoin de `DATABASE_URL` pour joindre PostgreSQL, et vérifie lui-même son état sur `/health` (état `healthy` dans `docker ps`). Docker Compose attend cet état avant de lancer le client web.
 
 ## Base de données
 
