@@ -1,5 +1,6 @@
 package com.area.mobile.workflows
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -14,6 +15,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -48,7 +50,15 @@ fun WorkflowsScreen(api: AreaApi, onBack: () -> Unit) {
     var attempt by remember { mutableIntStateOf(0) }
     var pending by remember { mutableStateOf<Int?>(null) }
     var toggleFailed by remember { mutableStateOf(false) }
+    var opened by remember { mutableStateOf<Pair<WorkflowResponse, Boolean>?>(null) }
     val scope = rememberCoroutineScope()
+
+    val shown = opened
+    if (shown != null) {
+        BackHandler { opened = null }
+        RunsScreen(api, shown.first, runOnOpen = shown.second, onBack = { opened = null })
+        return
+    }
 
     LaunchedEffect(attempt) {
         failed = false
@@ -105,7 +115,13 @@ fun WorkflowsScreen(api: AreaApi, onBack: () -> Unit) {
                 list == null -> item { CircularProgressIndicator() }
                 list.isEmpty() -> item { Text(stringResource(R.string.workflows_empty)) }
                 else -> items(list, key = { it.id }) { workflow ->
-                    WorkflowCard(workflow, busy = pending == workflow.id) { toggle(workflow, it) }
+                    WorkflowCard(
+                        workflow,
+                        busy = pending == workflow.id,
+                        onToggle = { toggle(workflow, it) },
+                        onRun = { opened = workflow to true },
+                        onHistory = { opened = workflow to false },
+                    )
                 }
             }
         }
@@ -114,7 +130,7 @@ fun WorkflowsScreen(api: AreaApi, onBack: () -> Unit) {
 
 // Carte d'un workflow
 @Composable
-private fun WorkflowCard(workflow: WorkflowResponse, busy: Boolean, onToggle: (Boolean) -> Unit) {
+private fun WorkflowCard(workflow: WorkflowResponse, busy: Boolean, onToggle: (Boolean) -> Unit, onRun: () -> Unit, onHistory: () -> Unit) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
@@ -131,6 +147,13 @@ private fun WorkflowCard(workflow: WorkflowResponse, busy: Boolean, onToggle: (B
                 )
             }
             Switch(checked = workflow.enabled, onCheckedChange = null, enabled = !busy)
+        }
+        Row(
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Button(onClick = onRun) { Text(stringResource(R.string.runs_run_now)) }
+            OutlinedButton(onClick = onHistory) { Text(stringResource(R.string.runs_history)) }
         }
     }
 }
