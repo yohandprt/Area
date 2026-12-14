@@ -45,4 +45,19 @@
     <string name="workflows_off">Disabled</string>
     <string name="workflows_toggle_failed">The server refused the change: refresh the list and try again</string>
     <string name="refresh">Refresh</string>
+    <string name="runs_history">History</string>
+    <string name="runs_title">Runs</string>
+    <string name="runs_run_now">Run now</string>
+    <string name="runs_running_now">Running…</string>
+    <string name="runs_run_failed">The server refused to run this workflow: refresh and try again</string>
+    <string name="runs_empty">No run yet: press “Run now”</string>
+    <string name="runs_succeeded">Succeeded</string>
+    <string name="runs_failed">Failed</string>
+    <string name="runs_in_progress">In progress</string>
+    <string name="runs_node_trigger">Trigger</string>
+    <string name="runs_node_condition">Condition</string>
+    <string name="runs_node_reaction">Reaction</string>
+    <string name="runs_node_done">Done</string>
+    <string name="runs_node_skipped">Not run</string>
+    <string name="runs_node_failed">Failed: see the error above</string>
 </resources>

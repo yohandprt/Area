@@ -45,4 +45,19 @@
     <string name="workflows_off">Désactivé</string>
     <string name="workflows_toggle_failed">Le serveur a refusé le changement : actualisez la liste puis réessayez</string>
     <string name="refresh">Actualiser</string>
+    <string name="runs_history">Historique</string>
+    <string name="runs_title">Exécutions</string>
+    <string name="runs_run_now">Lancer maintenant</string>
+    <string name="runs_running_now">Lancement…</string>
+    <string name="runs_run_failed">Le serveur a refusé de lancer ce workflow : actualisez puis réessayez</string>
+    <string name="runs_empty">Aucune exécution : appuyez sur « Lancer maintenant »</string>
+    <string name="runs_succeeded">Réussie</string>
+    <string name="runs_failed">Échouée</string>
+    <string name="runs_in_progress">En cours</string>
+    <string name="runs_node_trigger">Déclencheur</string>
+    <string name="runs_node_condition">Condition</string>
+    <string name="runs_node_reaction">Réaction</string>
+    <string name="runs_node_done">Exécutée</string>
+    <string name="runs_node_skipped">Non exécuté</string>
+    <string name="runs_node_failed">Échec : voir l\'erreur ci-dessus</string>
 </resources>

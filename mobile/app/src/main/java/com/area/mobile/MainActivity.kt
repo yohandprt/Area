@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -22,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.area.mobile.auth.EncryptedTokenStore
@@ -42,12 +44,15 @@ class MainActivity : ComponentActivity() {
         val settings = ServerSettings(applicationContext)
         val tokens = EncryptedTokenStore(applicationContext)
         setContent {
-            MaterialTheme {
+            MaterialTheme(colorScheme = areaColors) {
                 AreaApp(settings, tokens)
             }
         }
     }
 }
+
+// Couleur des boutons
+private val areaColors = lightColorScheme(primary = Color(0xFF1F5BD8), onPrimary = Color.White)
 
 enum class Page { HOME, SERVICES, WORKFLOWS }
 
