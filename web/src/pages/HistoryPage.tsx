@@ -90,7 +90,11 @@ export default function HistoryPage() {
                   <td>
                     <StatusBadge status={run.status} label={t(`workflows.status.${run.status}`)} />
                   </td>
-                  <td className="tnum">{when(run.started_at, true)}</td>
+                  <td className="tnum">
+                    <Link className="row-link" to={`/workflows/${workflow.id}/runs/${run.id}`}>
+                      {when(run.started_at, true)}
+                    </Link>
+                  </td>
                   <td className="num t-2">{duration(run)}</td>
                 </tr>
               ))}

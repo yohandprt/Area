@@ -172,6 +172,7 @@ select {
 .i-mail { --i: url('./icons/mail.svg'); }
 .i-mail-check { --i: url('./icons/mail-check.svg'); }
 .i-message { --i: url('./icons/message.svg'); }
+.i-minus-circle { --i: url('./icons/minus-circle.svg'); }
 .i-monitor { --i: url('./icons/monitor.svg'); }
 .i-moon { --i: url('./icons/moon.svg'); }
 .i-more { --i: url('./icons/more.svg'); }

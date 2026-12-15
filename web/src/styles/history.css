@@ -1,4 +1,4 @@
-/* Historique d'un workflow (maquette « Historique ») : un tableau de ses exécutions. */
+/* Historique d'un workflow (maquette « Historique ») : un tableau de ses exécutions, puis le détail d'une exécution. */
 
 /* Fil d'Ariane : Workflows › workflow › Historique. */
 .crumbs {
@@ -85,4 +85,153 @@
 .table .num {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+/* Détail d'une exécution : une pastille d'état sur le rail, une carte par étape. */
+.run-page {
+  max-width: 960px;
+}
+
+.run-step {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 16px;
+}
+
+.run-main {
+  min-width: 0;
+  padding-bottom: 16px;
+}
+
+.run-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin-top: 14px;
+  border: 1px solid;
+  border-radius: 50%;
+}
+
+.run-ic.ok {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.run-ic.fail {
+  border-color: var(--error-border);
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.run-ic.off {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+.run-title {
+  overflow-wrap: anywhere;
+}
+
+.run-note {
+  padding: 0 16px 14px;
+}
+
+/* « A reçu » et « A produit », côte à côte quand il y a la place. */
+.io {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+}
+
+.io-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.io-h {
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.dl {
+  display: grid;
+  grid-template-columns: minmax(110px, auto) 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.dl-row {
+  display: contents;
+}
+
+.dl dt {
+  color: var(--text-2);
+}
+
+.dl dd {
+  min-width: 0;
+  margin: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* L'erreur d'une étape : ce qui s'est passé, quoi faire, et le message du serveur replié. */
+.errbox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--error-border);
+  border-radius: 14px;
+  background: var(--error-bg);
+}
+
+.errbox-title {
+  color: var(--error);
+}
+
+.errbox summary {
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.code {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: pre-wrap;
+}
+
+@container app (max-width: 760px) {
+  .run-step {
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .shead .badge {
+    display: none;
+  }
 }

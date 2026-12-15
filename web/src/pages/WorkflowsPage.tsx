@@ -172,7 +172,7 @@ function WorkflowRow({ workflow, running, onToggle, onRun, onDelete }: RowProps)
             ? t('workflows.failedStep', {
                 number: failure.index + 1,
                 service: text(failure.node.service ?? '', 'name', failure.node.service ?? ''),
-                reason: t(`workflows.reasons.${failure.notConnected ? 'notConnected' : 'other'}`),
+                reason: t(`workflows.reasons.${failure.reason}`),
               })
             : t('workflows.failedRun')}
         </p>

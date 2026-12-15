@@ -78,14 +78,48 @@ export async function deleteWorkflow(id: number) {
   }
 }
 
-// L'étape qui a fait échouer la dernière exécution. Le serveur écrit « service.action: raison » :
-// on retrouve l'étape à partir de ce début, et on ne montre jamais son texte (technique, en anglais).
+// État d'une étape dans une exécution : elle a tourné, elle a échoué, ou elle n'a pas été exécutée
+// (skipped : le workflow s'est arrêté avant ; unused : elle est dans la branche que la condition n'a pas prise).
+export type StepStatus = 'succeeded' | 'failed' | 'skipped' | 'unused'
+
+// Le serveur range ce que produit chaque étape sous « trigger », puis « node_1 », « node_2 »…
+export const nodeKey = (index: number) => (index === 0 ? 'trigger' : `node_${index}`)
+
+// Une étape a tourné si le serveur a gardé ce qu'elle a produit. Si l'exécution a échoué,
+// c'est sur la première étape qui n'a pas tourné (hors branche non prise).
+export function stepStatuses(nodes: Node[], run: Run): StepStatus[] {
+  const branch = nodes.map((_, index) => run.node_values[nodeKey(index)]?.result).find(Boolean)
+  let stopped = false
+  return nodes.map((node, index) => {
+    if (nodeKey(index) in run.node_values) return 'succeeded'
+    if (node.branch && branch && node.branch !== branch) return 'unused'
+    const first = !stopped
+    stopped = true
+    return first && run.status === 'failed' ? 'failed' : 'skipped'
+  })
+}
+
+// Un réglage tel que l'étape l'a reçu : chaque {{ trigger.x }} ou {{ node_N.x }} remplacé par sa valeur.
+export const fillIn = (value: string, run: Run) =>
+  value.replace(/\{\{\s*(\w+)\.(\w+)\s*\}\}/g, (reference, node: string, key: string) =>
+    String(run.node_values[node]?.[key] ?? reference),
+  )
+
+// Pourquoi l'exécution a échoué, d'après le message du serveur, qu'on n'affiche jamais tel quel
+// (technique, en anglais) : compte pas connecté, donnée inconnue, ou autre chose.
+export function failureReason(run: Run) {
+  const error = run.error ?? ''
+  if (error.includes('not subscribed')) return 'notConnected'
+  if (error.startsWith('unknown value')) return 'missingValue'
+  return 'other'
+}
+
+// L'étape qui a fait échouer la dernière exécution d'un workflow, et pourquoi.
 export function failedStep(workflow: Workflow) {
   const run = workflow.runs.at(0)
-  const error = run?.status === 'failed' ? (run.error ?? '') : undefined
-  if (error === undefined) return undefined
-  const index = workflow.nodes.findIndex((node) => node.service && error.startsWith(`${node.service}.${node.name}:`))
-  return { index, node: workflow.nodes[index] as Node | undefined, notConnected: error.includes('not subscribed') }
+  if (run?.status !== 'failed') return undefined
+  const index = stepStatuses(workflow.nodes, run).indexOf('failed')
+  return { index, node: index >= 0 ? workflow.nodes[index] : undefined, reason: failureReason(run) }
 }
 
 // L'exemple proposé tant qu'on n'a aucun workflow : chaque jour à 09:00, sauf le week-end,

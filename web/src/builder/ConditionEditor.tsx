@@ -2,6 +2,7 @@ import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type Service, useServiceText } from '../services'
 import { type Condition, type Operator, type Step, lookup } from './draft'
+import { outputOf, useConditionText } from './conditionText'
 import { type WorkflowError, useErrorText } from './errors'
 import StepCard from './StepCard'
 
@@ -23,9 +24,6 @@ function todayValues(): Record<string, string> {
     weekday: KNOWN_VALUES.weekday[(now.getDay() + 6) % 7],
   }
 }
-
-// Le nom de la donnée dans sa référence : « weekday » pour {{ trigger.weekday }}.
-const outputOf = (value: string) => /\{\{\s*\w+\.(\w+)\s*\}\}/.exec(value)?.[1] ?? ''
 
 // Une liste libre : Entrée ou virgule ajoute la valeur tapée, chaque valeur a son bouton pour la retirer.
 function TagsField({ id, label, values, onChange }: { id: string; label: string; values: string[]; onChange: (values: string[]) => void }) {
@@ -94,16 +92,15 @@ type Props = {
 // La condition : « si [donnée] [est / n'est pas dans] [liste] », puis ses deux branches (children).
 // Seul le déclencheur fournit des données avant elle : les réactions n'en publient pas.
 export default function ConditionEditor({ condition, number, trigger, services, errors, onChange, onRemove, children }: Props) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const text = useServiceText()
+  const { valueLabel, summary } = useConditionText()
   const errorText = useErrorText(services)
   const { id, value, operator, compareTo } = condition
   const { service, item } = lookup(services, 'actions', trigger)
   const outputs = item && 'outputs' in item ? item.outputs : []
   const output = outputOf(value)
   const known = KNOWN_VALUES[output]
-  const valueLabel = (raw: string) => t(`builder.values.${raw}`, { defaultValue: raw })
-  const dataLabel = t(`services.output.${output}`, { defaultValue: output })
   const complete = value !== '' && compareTo.length > 0
   const example = todayValues()[output]
   const exampleYes = compareTo.includes(example) === (operator === 'is_one_of')
@@ -116,12 +113,7 @@ export default function ConditionEditor({ condition, number, trigger, services, 
       accent
       eyebrow={t('builder.condition.label')}
       title={
-        complete
-          ? t(`builder.condition.summary_${operator}`, {
-              value: dataLabel,
-              list: new Intl.ListFormat(i18n.language, { type: 'disjunction' }).format(compareTo.map(valueLabel)),
-            })
-          : t('builder.condition.choose')
+complete ? summary(value, operator, compareTo) : t('builder.condition.choose')
       }
       errorCount={errors.length}
       messages={errors.map((error) => errorText(error))}

@@ -50,7 +50,8 @@
     "failedStep": "Étape {{number}} · {{service}} : {{reason}}",
     "reasons": {
       "notConnected": "le compte n'est pas connecté.",
-      "other": "cette étape n'a pas pu se faire."
+      "other": "cette étape n'a pas pu se faire.",
+      "missingValue": "une donnée utilisée n'existait pas."
     },
     "failedRun": "La dernière exécution a échoué.",
     "enable": "Activer {{name}}",
@@ -107,7 +108,44 @@
       "duration": "Durée"
     },
     "empty": "Aucune exécution pour l'instant",
-    "emptyText": "Chaque fois que ce workflow se déclenche, une ligne apparaît ici avec son résultat. Tu peux aussi le lancer à la main depuis la liste des workflows."
+    "emptyText": "Chaque fois que ce workflow se déclenche, une ligne apparaît ici avec son résultat. Tu peux aussi le lancer à la main depuis la liste des workflows.",
+    "run": {
+      "title": "Exécution du {{date}} à {{time}}",
+      "started": "Démarrée à {{time}}",
+      "duration": "Durée : {{duration}}",
+      "steps": "Étapes de l'exécution",
+      "received": "A reçu",
+      "produced": "A produit",
+      "branch": "Branche prise",
+      "status": {
+        "succeeded": "Réussie",
+        "failed": "Échouée",
+        "skipped": "Non exécutée",
+        "unused": "Non exécutée"
+      },
+      "notes": {
+        "skipped": "Pas exécutée : le workflow s'est arrêté avant.",
+        "unused": "Pas exécutée : la condition a choisi l'autre branche."
+      },
+      "errors": {
+        "notConnected": {
+          "title": "Ton compte {{service}} n'est pas connecté",
+          "text": "AREA ne peut rien faire dans {{service}} sans ton accord. Connecte ton compte dans Services, puis relance le workflow."
+        },
+        "missingValue": {
+          "title": "Une donnée utilisée n'existait pas",
+          "text": "Un réglage de cette étape utilise une donnée qu'aucune étape d'avant n'a produite. Corrige-le dans le workflow."
+        },
+        "other": {
+          "title": "{{service}} n'a pas pu faire cette étape",
+          "text": "Vérifie les réglages de l'étape et la connexion du service, puis relance le workflow."
+        }
+      },
+      "unknownStep": "Le workflow a changé depuis cette exécution : impossible de dire sur quelle étape elle a échoué.",
+      "technical": "Détail technique",
+      "missing": "Cette exécution n'existe pas",
+      "missingText": "Elle a peut-être été effacée avec son workflow."
+    }
   },
   "dates": {
     "today": "Aujourd'hui à {{time}}",
