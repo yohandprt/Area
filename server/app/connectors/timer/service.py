@@ -1,9 +1,16 @@
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
+from app import settings
 from app.connectors.base import Action, Context, Event, Param, Service
 
 WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 OUTPUTS = ("date", "time", "weekday")
+
+
+# L'heure du fuseau choisi (TIMEZONE, Europe/Paris par défaut), heure d'été et d'hiver comprises.
+def local_now() -> datetime:
+    return datetime.now(ZoneInfo(settings.TIMEZONE))
 
 
 def tick(now: datetime) -> Event:
