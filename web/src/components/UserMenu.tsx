@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { logout } from '../api/auth'
 import { getTheme, setTheme, type Theme } from '../theme'
+import { useDismiss } from './useDismiss'
 
 const THEMES = [
   { value: 'light', icon: 'sun' },
@@ -29,20 +30,7 @@ export default function UserMenu({ email, compact }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const menuId = useId()
 
-  // Le menu se ferme avec Échap ou par un clic en dehors.
-  useEffect(() => {
-    if (!open) return
-    const close = (event: KeyboardEvent | PointerEvent) => {
-      const outside = event instanceof PointerEvent && !box.current?.contains(event.target as Node)
-      if (outside || (event instanceof KeyboardEvent && event.key === 'Escape')) setOpen(false)
-    }
-    document.addEventListener('keydown', close)
-    document.addEventListener('pointerdown', close)
-    return () => {
-      document.removeEventListener('keydown', close)
-      document.removeEventListener('pointerdown', close)
-    }
-  }, [open])
+  useDismiss(open, () => setOpen(false), box)
 
   function chooseTheme(next: Theme) {
     setTheme(next)

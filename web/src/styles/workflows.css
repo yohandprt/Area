@@ -1,0 +1,168 @@
+/* Page Workflows (maquette « Workflows ») : recherche, filtres, puis une ligne par workflow. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.toolbar .input-group {
+  flex: 1 1 240px;
+  min-width: 200px;
+}
+
+.toolbar .input {
+  height: 42px;
+}
+
+/* Le filtre est un fieldset : on retire son cadre et ses marges par défaut. */
+fieldset.seg {
+  margin: 0;
+}
+
+/* Le filtre « En échec » porte une icône rouge. */
+.toolbar .seg .i {
+  color: var(--error);
+}
+
+/* Une ligne : nom et services, dernière exécution, interrupteur et menu. */
+.wf-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 20px;
+  transition: background-color 0.2s;
+}
+
+.wf-row:hover {
+  background: var(--surface-2);
+}
+
+/* La ligne dont le menu est ouvert passe devant les suivantes. */
+.wf-row:has(.menu) {
+  position: relative;
+  z-index: 2;
+}
+
+.wf-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wf-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.wf-row.is-off .wf-name,
+.wf-row.is-off .chain {
+  opacity: 0.72;
+}
+
+.wf-last {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.wf-when {
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.wf-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Sous la ligne : l'étape qui a fait échouer la dernière exécution. */
+.wf-error {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: -4px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.wf-error .i {
+  color: var(--error);
+}
+
+.menu-anchor {
+  position: relative;
+}
+
+.menu-anchor > .menu {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  z-index: 15;
+  transform-origin: top right;
+}
+
+/* Aucun workflow : la carte « Crée ton premier workflow », puis les exemples. */
+.wf-empty {
+  padding: 8px 24px 32px;
+}
+
+.ex-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 22px;
+  box-shadow: none;
+}
+
+@container app (max-width: 760px) {
+  .toolbar .input {
+    height: 44px;
+  }
+
+  .toolbar .seg {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .toolbar .seg button {
+    flex: 1 0 auto;
+    height: 36px;
+  }
+
+  .wf-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .wf-last {
+    grid-column: 1 / 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .wf-actions {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: start;
+    gap: 4px;
+  }
+
+  .wf-actions .switch-label {
+    display: none;
+  }
+
+  .wf-empty {
+    padding: 8px 16px 24px;
+  }
+}

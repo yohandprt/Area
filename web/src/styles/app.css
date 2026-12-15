@@ -228,6 +228,10 @@
     gap: 20px;
   }
 
+  .page-head .btn {
+    width: 100%;
+  }
+
   .btn,
   .menu-item {
     min-height: 44px;

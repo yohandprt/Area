@@ -1,10 +1,5 @@
 {
   "language": "Language",
-  "home": {
-    "title": "Welcome to AREA",
-    "text": "Your workflows will show up here: “when this happens, do that”.",
-    "new": "New workflow"
-  },
   "workflows": {
     "on": "On",
     "off": "Off",
@@ -16,7 +11,95 @@
       "failed": "The run failed",
       "failedText": "A step could not be done: check its settings and the service connection."
     },
-    "toggleFailed": "Can't change the workflow state"
+    "toggleFailed": "Can't change the workflow state",
+    "title": "Workflows",
+    "new": "New workflow",
+    "count_one": "{{count}} workflow",
+    "count_other": "{{count}} workflows",
+    "active_one": "{{count}} on",
+    "active_other": "{{count}} on",
+    "failing_one": "{{count}} failing",
+    "failing_other": "{{count}} failing",
+    "loading": "Loading…",
+    "loadingList": "Loading workflows…",
+    "none": "No workflow yet.",
+    "error": "Can't load your workflows",
+    "retry": "Try again",
+    "search": "Search a workflow",
+    "filter": "Filter workflows",
+    "filters": {
+      "all": "All",
+      "on": "On",
+      "off": "Off",
+      "failed": "Failing"
+    },
+    "list": "My workflows",
+    "noMatch": "No workflow matches.",
+    "showAll": "Show all",
+    "chain": {
+      "then": ", then ",
+      "condition": "condition"
+    },
+    "status": {
+      "succeeded": "Succeeded",
+      "failed": "Failed",
+      "running": "Running",
+      "off": "Off",
+      "never": "Never run"
+    },
+    "failedStep": "Step {{number}} · {{service}}: {{reason}}",
+    "reasons": {
+      "notConnected": "the account is not connected.",
+      "other": "this step could not be done."
+    },
+    "failedRun": "The last run failed.",
+    "enable": "Turn on {{name}}",
+    "actions": "Actions for {{name}}",
+    "edit": "Edit",
+    "delete": "Delete…",
+    "deleteTitle": "Delete “{{name}}”?",
+    "deleteText": "The workflow stops right away and its run history is erased. Your connected services are not touched. This can't be undone.",
+    "cancel": "Cancel",
+    "confirmDelete": "Delete workflow",
+    "deleting": "Deleting…",
+    "deleted": "Workflow deleted",
+    "deletedText": "“{{name}}” won't run anymore.",
+    "deleteFailed": "Can't delete the workflow",
+    "serverNote": "Workflows that are on run on the server, even when this site is closed.",
+    "start": {
+      "title": "Getting started with AREA",
+      "progress": "{{current}} of {{total}}",
+      "left_one": "One step left before your first automation.",
+      "left_other": "{{count}} steps left before your first automation.",
+      "account": "Account created",
+      "confirmed": "E-mail confirmed",
+      "service": "Connect a service",
+      "serviceDone": "Service connected",
+      "serviceHint": "In the Services tab",
+      "workflow": "Create your first workflow"
+    },
+    "empty": {
+      "title": "Create your first workflow",
+      "text": "A workflow is a sentence: “when this happens, then do that”. The easiest way: start from an example and adapt it, everything can be changed later.",
+      "scratch": "Start from scratch",
+      "examples": "Or start from an example",
+      "use": "Use this example"
+    },
+    "example": {
+      "name": "Weekday reminder",
+      "text": "Every day at 09:00, except on weekends: a Discord message and an e-mail.",
+      "message": "Hello! Remember to check today's tasks.",
+      "subject": "Today's reminder",
+      "body": "Hello! Remember to check today's tasks."
+    }
+  },
+  "dates": {
+    "today": "Today at {{time}}",
+    "yesterday": "Yesterday at {{time}}",
+    "on": "{{date}} at {{time}}"
+  },
+  "guide": {
+    "done": "Done"
   },
   "notFound": {
     "title": "Page not found",
@@ -203,7 +286,6 @@
     "guide": {
       "title": "Your workflow in 3 steps",
       "hint": "You can change everything at any time",
-      "done": "Done",
       "when": "When?",
       "whenHint": "Choose a trigger",
       "then": "Then?",

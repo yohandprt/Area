@@ -1,11 +1,10 @@
 import { Fragment, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { api } from '../api/client'
 import type { components } from '../api/schema'
 import ConditionEditor from '../builder/ConditionEditor'
 import ErrorSummary from '../builder/ErrorSummary'
-import Guide from '../builder/Guide'
 import StepEditor from '../builder/StepEditor'
 import {
   type Draft,
@@ -24,11 +23,12 @@ import {
   toRequest,
 } from '../builder/draft'
 import type { WorkflowError } from '../builder/errors'
+import Guide from '../components/Guide'
 import Help from '../components/Help'
 import Switch from '../components/Switch'
 import Toast from '../components/Toast'
 import { useCatalog } from '../services'
-import { runWorkflow, setWorkflowEnabled } from '../workflows'
+import { exampleNodes, runWorkflow, setWorkflowEnabled, useRunToast } from '../workflows'
 
 // Le workflow tel qu'il est sur le serveur : son id, le brouillon enregistré (pour savoir s'il y a des changements),
 // et l'heure d'enregistrement (absente pour un workflow ouvert depuis la liste).
@@ -37,6 +37,7 @@ type Saved = { id: number; draft: Draft; at?: Date }
 type ToastContent = { title: string; text: string; failed?: boolean }
 
 const BRANCHES = ['yes', 'no'] as const
+const GUIDE = ['when', 'then', 'go'] as const
 
 function SaveButton({ saving, disabled, onSave }: { saving: boolean; disabled: boolean; onSave: () => void }) {
   const { t } = useTranslation()
@@ -65,10 +66,15 @@ function RunButton({ running, disabled, onRun }: { running: boolean; disabled: b
 export default function BuilderPage() {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
+  const runToast = useRunToast()
   const { id } = useParams()
+  const [search] = useSearchParams()
   const workflowId = id ? Number(id) : undefined
   const { services, connected, failed, retry } = useCatalog()
-  const [draft, setDraft] = useState(newDraft)
+  // « Utiliser cet exemple » (page Workflows) ouvre le builder déjà rempli.
+  const [draft, setDraft] = useState(() =>
+    search.get('example') === 'weekdays' ? fromWorkflow(t('workflows.example.name'), exampleNodes(t)) : newDraft(),
+  )
   const [saved, setSaved] = useState<Saved>()
   const [loadFailed, setLoadFailed] = useState<'missing' | 'error'>()
   const [enabled, setEnabled] = useState(true)
@@ -177,13 +183,8 @@ export default function BuilderPage() {
   async function run() {
     if (!saved) return
     setRunning(true)
-    const succeeded = await runWorkflow(saved.id)
+    setToast(runToast(await runWorkflow(saved.id)))
     setRunning(false)
-    setToast(
-      succeeded
-        ? { title: t('workflows.ran.succeeded'), text: t('workflows.ran.succeededText') }
-        : { title: t('workflows.ran.failed'), text: t('workflows.ran.failedText'), failed: true },
-    )
   }
 
   // L'interrupteur bouge tout de suite, et revient en arrière si le serveur refuse.
@@ -367,7 +368,12 @@ export default function BuilderPage() {
         </span>
       </header>
       <div className="bbody">
-        <Guide current={guideStep} />
+        <Guide
+          title={t('builder.guide.title')}
+          side={<span className="t-small t-2">{t('builder.guide.hint')}</span>}
+          steps={GUIDE.map((step) => ({ label: t(`builder.guide.${step}`), hint: t(`builder.guide.${step}Hint`) }))}
+          current={guideStep}
+        />
         {saveFailed && <Help icon="alert-circle" title={t('builder.saveFailed')} text={t('auth.help.unknown')} />}
         {errors.length > 0 && <ErrorSummary order={order} services={services} errors={errors} />}
         {editor(draft.trigger, 'actions')}
