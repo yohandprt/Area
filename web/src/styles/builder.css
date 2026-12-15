@@ -540,79 +540,9 @@ fieldset.stack > legend {
   font-weight: 500;
 }
 
-/* Guide « Ton workflow en 3 temps ». */
-.guide {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+/* Le guide « Ton workflow en 3 temps » au-dessus des étapes. */
+.bbody > .guide {
   margin-bottom: 24px;
-  padding: 20px 22px;
-  border: 1px solid var(--accent-subtle-border);
-  border-radius: 20px;
-  background: radial-gradient(500px 160px at 0% 0%, var(--accent-subtle), transparent 75%), var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-
-.guide-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.guide-steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-  gap: 10px;
-}
-
-.guide-step {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: var(--surface-2);
-  color: var(--text-2);
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.guide-step.done {
-  color: var(--text);
-}
-
-.guide-step[aria-current='step'] {
-  background: var(--surface);
-  color: var(--text);
-  font-weight: 600;
-  box-shadow: inset 0 0 0 2px var(--accent);
-}
-
-.guide-tick {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 24px;
-  height: 24px;
-  border: 1.5px solid var(--border-input);
-  border-radius: 50%;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.guide-step.done .guide-tick {
-  border-color: var(--success);
-  background: var(--success);
-  color: #fff;
-}
-
-.guide-step[aria-current='step'] .guide-tick {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
-  animation: ar-halo 2.4s ease-in-out infinite;
 }
 
 @container app (max-width: 760px) {

@@ -25,6 +25,8 @@
   --error: #c2312f;
   --error-bg: #fdedec;
   --error-border: #f2c2bf;
+  --danger: #c2312f;
+  --danger-hover: #b42b29;
   --warning: #8f5200;
   --warning-bg: #fff4e0;
   --warning-border: #f0d59c;
@@ -73,6 +75,8 @@
   --error: #ff7a73;
   --error-bg: #2e1919;
   --error-border: #5c2b29;
+  --danger: #d23e3a;
+  --danger-hover: #c23531;
   --warning: #f2b545;
   --warning-bg: #2d2414;
   --warning-border: #5a4520;

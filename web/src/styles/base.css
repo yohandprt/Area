@@ -104,6 +104,15 @@ select {
   color: var(--text-2);
 }
 
+/* Petit titre de rubrique, au-dessus d'une liste. */
+.t-over {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-2);
+  letter-spacing: 0.02em;
+}
+
 .mono {
   font-family: var(--mono);
   font-size: 12.5px;
@@ -146,6 +155,7 @@ select {
 .i-check { --i: url('./icons/check.svg'); }
 .i-check-circle { --i: url('./icons/check-circle.svg'); }
 .i-chevron-down { --i: url('./icons/chevron-down.svg'); }
+.i-chevron-right { --i: url('./icons/chevron-right.svg'); }
 .i-chevron-up { --i: url('./icons/chevron-up.svg'); }
 .i-circle-dashed { --i: url('./icons/circle-dashed.svg'); }
 .i-clock { --i: url('./icons/clock.svg'); }
@@ -163,11 +173,15 @@ select {
 .i-message { --i: url('./icons/message.svg'); }
 .i-monitor { --i: url('./icons/monitor.svg'); }
 .i-moon { --i: url('./icons/moon.svg'); }
+.i-more { --i: url('./icons/more.svg'); }
+.i-pause-circle { --i: url('./icons/pause-circle.svg'); }
+.i-pencil { --i: url('./icons/pencil.svg'); }
 .i-play { --i: url('./icons/play.svg'); }
 .i-plug { --i: url('./icons/plug.svg'); }
 .i-plus { --i: url('./icons/plus.svg'); }
 .i-refresh { --i: url('./icons/refresh.svg'); }
 .i-save { --i: url('./icons/save.svg'); }
+.i-search { --i: url('./icons/search.svg'); }
 .i-server { --i: url('./icons/server.svg'); }
 .i-split { --i: url('./icons/split.svg'); }
 .i-sun { --i: url('./icons/sun.svg'); }
@@ -255,6 +269,15 @@ select {
     opacity: 1;
     transform: none;
   }
+}
+
+@keyframes ar-grow {
+  from { transform: scaleX(0); }
+}
+
+@keyframes ar-sk {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
 }
 
 /* « Réduire les animations » du système : tout passe à 0. */

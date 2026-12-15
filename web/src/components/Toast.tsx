@@ -1,11 +1,11 @@
 import { useEffect, useEffectEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 
-type Props = { title: string; text?: string; onClose: () => void }
+type Props = { title: string; text?: string; failed?: boolean; onClose: () => void }
 
-// Confirme qu'une action a réussi, puis disparaît seule au bout de 5 secondes.
+// Dit qu'une action a réussi (ou échoué, avec failed), puis disparaît seule au bout de 5 secondes.
 // À placer dans une zone aria-live toujours présente, pour que les lecteurs d'écran l'annoncent.
-export default function Toast({ title, text, onClose }: Props) {
+export default function Toast({ title, text, failed, onClose }: Props) {
   const { t } = useTranslation()
   const close = useEffectEvent(onClose)
 
@@ -16,7 +16,7 @@ export default function Toast({ title, text, onClose }: Props) {
 
   return (
     <div className="toast">
-      <span className="i i-check-circle" aria-hidden="true" />
+      <span className={failed ? 'i i-x-circle fail' : 'i i-check-circle'} aria-hidden="true" />
       <div className="toast-body">
         <span className="toast-title">{title}</span>
         {text && <span className="toast-text">{text}</span>}

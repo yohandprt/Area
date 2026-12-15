@@ -2,12 +2,12 @@ import { BrowserRouter, Route, Routes } from 'react-router'
 import AppLayout from './components/AppLayout'
 import PrivateRoute from './components/PrivateRoute'
 import BuilderPage from './pages/BuilderPage'
-import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
 import RegisterPage from './pages/RegisterPage'
 import ServicesPage from './pages/ServicesPage'
 import VerifyPage from './pages/VerifyPage'
+import WorkflowsPage from './pages/WorkflowsPage'
 
 // Une route par écran du parcours ; chaque nouvelle page s'ajoute ici.
 export default function App() {
@@ -16,9 +16,10 @@ export default function App() {
       <Routes>
         <Route element={<PrivateRoute />}>
           <Route element={<AppLayout />}>
-            <Route index element={<HomePage />} />
+            <Route index element={<WorkflowsPage />} />
             <Route path="services" element={<ServicesPage />} />
             <Route path="workflows/new" element={<BuilderPage />} />
+            <Route path="workflows/:id" element={<BuilderPage />} />
           </Route>
         </Route>
         <Route path="login" element={<LoginPage />} />

@@ -1,9 +1,105 @@
 {
   "language": "Langue",
-  "home": {
-    "title": "Bienvenue sur AREA",
-    "text": "Tes workflows apparaîtront ici : « quand il se passe ça, fais ça ».",
-    "new": "Nouveau workflow"
+  "workflows": {
+    "on": "Activé",
+    "off": "Désactivé",
+    "run": "Lancer maintenant",
+    "running": "Exécution…",
+    "ran": {
+      "succeeded": "Exécution réussie",
+      "succeededText": "Toutes les étapes se sont bien passées.",
+      "failed": "L'exécution a échoué",
+      "failedText": "Une étape n'a pas pu se faire : vérifie ses réglages et la connexion du service."
+    },
+    "toggleFailed": "Impossible de changer l'état du workflow",
+    "title": "Workflows",
+    "new": "Nouveau workflow",
+    "count_one": "{{count}} workflow",
+    "count_other": "{{count}} workflows",
+    "active_one": "{{count}} actif",
+    "active_other": "{{count}} actifs",
+    "failing_one": "{{count}} en échec",
+    "failing_other": "{{count}} en échec",
+    "loading": "Chargement…",
+    "loadingList": "Chargement des workflows…",
+    "none": "Aucun workflow pour l'instant.",
+    "error": "Impossible de charger tes workflows",
+    "retry": "Réessayer",
+    "search": "Rechercher un workflow",
+    "filter": "Filtrer les workflows",
+    "filters": {
+      "all": "Tous",
+      "on": "Actifs",
+      "off": "Inactifs",
+      "failed": "En échec"
+    },
+    "list": "Mes workflows",
+    "noMatch": "Aucun workflow ne correspond.",
+    "showAll": "Tout afficher",
+    "chain": {
+      "then": ", puis ",
+      "condition": "condition"
+    },
+    "status": {
+      "succeeded": "Réussie",
+      "failed": "Échouée",
+      "running": "En cours",
+      "off": "Désactivé",
+      "never": "Jamais lancé"
+    },
+    "failedStep": "Étape {{number}} · {{service}} : {{reason}}",
+    "reasons": {
+      "notConnected": "le compte n'est pas connecté.",
+      "other": "cette étape n'a pas pu se faire."
+    },
+    "failedRun": "La dernière exécution a échoué.",
+    "enable": "Activer {{name}}",
+    "actions": "Actions pour {{name}}",
+    "edit": "Modifier",
+    "delete": "Supprimer…",
+    "deleteTitle": "Supprimer « {{name}} » ?",
+    "deleteText": "Le workflow s'arrête tout de suite et son historique d'exécutions est effacé. Tes services connectés ne sont pas touchés. Cette action est définitive.",
+    "cancel": "Annuler",
+    "confirmDelete": "Supprimer le workflow",
+    "deleting": "Suppression…",
+    "deleted": "Workflow supprimé",
+    "deletedText": "« {{name}} » ne tournera plus.",
+    "deleteFailed": "Impossible de supprimer le workflow",
+    "serverNote": "Les workflows actifs tournent sur le serveur, même quand ce site est fermé.",
+    "start": {
+      "title": "Bien démarrer avec AREA",
+      "progress": "{{current}} sur {{total}}",
+      "left_one": "Plus qu'une étape avant ta première automatisation.",
+      "left_other": "Encore {{count}} étapes avant ta première automatisation.",
+      "account": "Compte créé",
+      "confirmed": "E-mail confirmé",
+      "service": "Connecter un service",
+      "serviceDone": "Service connecté",
+      "serviceHint": "Dans l'onglet Services",
+      "workflow": "Créer ton premier workflow"
+    },
+    "empty": {
+      "title": "Crée ton premier workflow",
+      "text": "Un workflow, c'est une phrase : « quand il se passe ça, alors fais ça ». Le plus simple : partir d'un exemple et l'adapter, tout se modifie ensuite.",
+      "scratch": "Partir de zéro",
+      "examples": "Ou pars d'un exemple",
+      "use": "Utiliser cet exemple"
+    },
+    "example": {
+      "name": "Rappel des jours de semaine",
+      "text": "Chaque jour à 09:00, sauf le week-end : un message Discord et un mail.",
+      "message": "Bonjour ! Pense à regarder tes tâches du jour.",
+      "subject": "Rappel du jour",
+      "body": "Bonjour ! Pense à regarder tes tâches du jour."
+    }
+  },
+  "dates": {
+    "today": "Aujourd'hui à {{time}}",
+    "yesterday": "Hier à {{time}}",
+    "on": "{{date}} à {{time}}"
+  },
+  "guide": {
+    "done": "Fait"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -179,7 +275,6 @@
     "guide": {
       "title": "Ton workflow en 3 temps",
       "hint": "Tu peux tout modifier à tout moment",
-      "done": "Fait",
       "when": "Quand ?",
       "whenHint": "Choisis un déclencheur",
       "then": "Alors ?",
@@ -274,6 +369,15 @@
       "friday": "vendredi",
       "saturday": "samedi",
       "sunday": "dimanche"
-    }
+    },
+    "editTitle": "Modifier le workflow",
+    "saved": "Enregistré",
+    "savedOffText": "Il est désactivé : active-le pour qu'il tourne sur le serveur.",
+    "enable": "Activer ce workflow",
+    "saveFirst": "Enregistre le workflow pour pouvoir le lancer ou l'activer.",
+    "saveChangesFirst": "Enregistre tes modifications avant de le lancer.",
+    "missing": "Ce workflow n'existe plus",
+    "missingText": "Il a peut-être été supprimé. Retourne à la liste de tes workflows.",
+    "loadFailed": "Impossible d'ouvrir ce workflow"
   }
 }
