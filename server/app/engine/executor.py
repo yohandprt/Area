@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.connectors import registry
 from app.connectors.base import Context
+from app.connectors.timer.service import local_now
 from app.db.models import Workflow, WorkflowNode, WorkflowRun
 
 VALUE_REFERENCE = re.compile(r"\{\{\s*(\w+)\.(\w+)\s*\}\}")
@@ -74,7 +75,7 @@ def run_workflow(session: Session, workflow: Workflow, trigger_values: dict[str,
     session.add(run)
     session.commit()
 
-    context = Context(user_id=workflow.user_id, now=run.started_at)
+    context = Context(user_id=workflow.user_id, now=local_now())
     node_values: dict[str, dict] = {"trigger": dict(trigger_values)}
     chosen_branch = None
     try:

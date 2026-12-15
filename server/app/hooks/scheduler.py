@@ -1,7 +1,6 @@
 import logging
 import threading
 from datetime import datetime
-from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -10,6 +9,7 @@ from sqlalchemy.orm import Session
 from app import settings
 from app.connectors import registry
 from app.connectors.base import Context
+from app.connectors.timer.service import local_now
 from app.db.models import SeenEvent, Workflow
 from app.db.session import SessionLocal
 from app.engine.executor import run_workflow
@@ -52,7 +52,7 @@ def check_workflow(session: Session, workflow: Workflow, now: datetime) -> int:
 
 def poll_once(now: datetime | None = None) -> int:
     if now is None:
-        now = datetime.now(ZoneInfo(settings.TIMEZONE))
+        now = local_now()
     started = 0
     with SessionLocal() as session:
         workflow_ids = session.scalars(select(Workflow.id).where(Workflow.enabled)).all()

@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.api.workflows import NOT_FOUND, find_workflow
 from app.auth.current_user import get_current_user
-from app.connectors.timer.service import tick
+from app.connectors.timer.service import local_now, tick
 from app.db.models import User, WorkflowRun
 from app.db.session import get_session
 from app.engine.executor import run_workflow
@@ -55,6 +55,6 @@ def run_workflow_now(
     if body is not None and body.trigger_values is not None:
         trigger_values = body.trigger_values
     else:
-        trigger_values = tick(datetime.now()).data
+        trigger_values = tick(local_now()).data
     run = run_workflow(session, workflow, trigger_values)
     return RunResponse.model_validate(run)
