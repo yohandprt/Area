@@ -29,7 +29,7 @@ server/
 │   ├── auth/         inscription, confirmation, connexion, OIDC
 │   ├── oauth/        flux OAuth2 commun, stockage et chiffrement des tokens
 │   ├── hooks/        planificateur et déduplication des événements
-│   ├── connectors/   un sous-dossier par service (timer, gmail, github, discord, notion, weather)
+│   ├── connectors/   un sous-dossier par service (timer, gmail, discord, github, calendar, http)
 │   └── db/           modèles de la base, un fichier par domaine
 ├── migrations/       migrations de la base, rejouables depuis zéro
 ├── prompts/          prompts versionnés, un fichier par version
@@ -40,7 +40,7 @@ server/
 |---|---|
 | `engine/`, `ai/`, `prompts/` | Thomas |
 | `auth/`, `oauth/`, `hooks/`, `migrations/` | Yohan |
-| `connectors/` | Yohan (Timer, Google, GitHub), Alex (Discord), Thomas (Notion), Julien (Météo) |
+| `connectors/` | Yohan : tous les connecteurs côté serveur ; le web et le mobile les affichent à partir de `/about.json` |
 | `api/`, `db/`, `tests/` | partagés : un fichier par domaine, pour ne pas modifier le même fichier à deux |
 
 Règles pour éviter les conflits :
