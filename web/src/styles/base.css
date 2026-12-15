@@ -164,6 +164,7 @@ select {
 .i-eye { --i: url('./icons/eye.svg'); }
 .i-eye-off { --i: url('./icons/eye-off.svg'); }
 .i-globe { --i: url('./icons/globe.svg'); }
+.i-history { --i: url('./icons/history.svg'); }
 .i-info { --i: url('./icons/info.svg'); }
 .i-loader { --i: url('./icons/loader.svg'); }
 .i-lock { --i: url('./icons/lock.svg'); }
@@ -171,6 +172,7 @@ select {
 .i-mail { --i: url('./icons/mail.svg'); }
 .i-mail-check { --i: url('./icons/mail-check.svg'); }
 .i-message { --i: url('./icons/message.svg'); }
+.i-minus-circle { --i: url('./icons/minus-circle.svg'); }
 .i-monitor { --i: url('./icons/monitor.svg'); }
 .i-moon { --i: url('./icons/moon.svg'); }
 .i-more { --i: url('./icons/more.svg'); }

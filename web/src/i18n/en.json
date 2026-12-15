@@ -50,7 +50,8 @@
     "failedStep": "Step {{number}} · {{service}}: {{reason}}",
     "reasons": {
       "notConnected": "the account is not connected.",
-      "other": "this step could not be done."
+      "other": "this step could not be done.",
+      "missingValue": "a value used here did not exist."
     },
     "failedRun": "The last run failed.",
     "enable": "Turn on {{name}}",
@@ -91,6 +92,59 @@
       "message": "Hello! Remember to check today's tasks.",
       "subject": "Today's reminder",
       "body": "Hello! Remember to check today's tasks."
+    },
+    "history": "See the history"
+  },
+  "history": {
+    "title": "History · {{name}}",
+    "crumb": "History",
+    "crumbs": "Breadcrumb",
+    "text": "Every run of this workflow, newest first.",
+    "loading": "Loading history…",
+    "error": "Can't load the history",
+    "columns": {
+      "status": "Status",
+      "when": "Date and time",
+      "duration": "Duration"
+    },
+    "empty": "No run yet",
+    "emptyText": "Each time this workflow runs, a line shows up here with its result. You can also run it by hand from the workflows list.",
+    "run": {
+      "title": "Run of {{date}} at {{time}}",
+      "started": "Started at {{time}}",
+      "duration": "Duration: {{duration}}",
+      "steps": "Steps of the run",
+      "received": "Received",
+      "produced": "Produced",
+      "branch": "Branch taken",
+      "status": {
+        "succeeded": "Succeeded",
+        "failed": "Failed",
+        "skipped": "Not run",
+        "unused": "Not run"
+      },
+      "notes": {
+        "skipped": "Not run: the workflow stopped before.",
+        "unused": "Not run: the condition chose the other branch."
+      },
+      "errors": {
+        "notConnected": {
+          "title": "Your {{service}} account is not connected",
+          "text": "AREA can't do anything in {{service}} without your consent. Connect your account in Services, then run the workflow again."
+        },
+        "missingValue": {
+          "title": "A value used here did not exist",
+          "text": "A setting of this step uses a value that no step before produced. Fix it in the workflow."
+        },
+        "other": {
+          "title": "{{service}} could not do this step",
+          "text": "Check the step settings and the service connection, then run the workflow again."
+        }
+      },
+      "unknownStep": "The workflow changed since this run: can't tell which step failed.",
+      "technical": "Technical details",
+      "missing": "This run doesn't exist",
+      "missingText": "It may have been erased with its workflow."
     }
   },
   "dates": {
