@@ -12,7 +12,8 @@
 | Méthode | Pourquoi pas / pourquoi |
 |---|---|
 | Scrum | Des sprints et des rituels lourds pour 4 personnes, et les sprints se cassent sur les 2 semaines de vacances. |
-| **Kanban (retenu)** | Un flux continu de petites tâches, sans cycle à respecter. Les échéances viennent des jalons (Plan, MVP, rendu) et de la timeline Notion. |
+| Kanban (prévu au Plan) | Un flux continu de petites tâches, sans cycle à respecter. Mais rien ne fixait quand replanifier. |
+| **Scrumban (retenu)** | Le tableau et le flux du Kanban, plus une planification régulière à chaque réunion : on revoit les priorités et on répartit les tâches suivantes. Les échéances viennent des jalons (Plan, MVP, rendu) et de la timeline Notion. |
 
-- Tableau Kanban dans Notion : à faire, en cours (1 tâche par personne), bloqué, fait.
+- Tableau dans Notion : à faire, en cours (1 tâche par personne), bloqué, fait.
 - Réunions 2 fois par semaines minimum sur Discord.
