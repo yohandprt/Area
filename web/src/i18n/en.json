@@ -91,7 +91,23 @@
       "message": "Hello! Remember to check today's tasks.",
       "subject": "Today's reminder",
       "body": "Hello! Remember to check today's tasks."
-    }
+    },
+    "history": "See the history"
+  },
+  "history": {
+    "title": "History · {{name}}",
+    "crumb": "History",
+    "crumbs": "Breadcrumb",
+    "text": "Every run of this workflow, newest first.",
+    "loading": "Loading history…",
+    "error": "Can't load the history",
+    "columns": {
+      "status": "Status",
+      "when": "Date and time",
+      "duration": "Duration"
+    },
+    "empty": "No run yet",
+    "emptyText": "Each time this workflow runs, a line shows up here with its result. You can also run it by hand from the workflows list."
   },
   "dates": {
     "today": "Today at {{time}}",

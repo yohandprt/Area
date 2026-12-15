@@ -164,6 +164,7 @@ select {
 .i-eye { --i: url('./icons/eye.svg'); }
 .i-eye-off { --i: url('./icons/eye-off.svg'); }
 .i-globe { --i: url('./icons/globe.svg'); }
+.i-history { --i: url('./icons/history.svg'); }
 .i-info { --i: url('./icons/info.svg'); }
 .i-loader { --i: url('./icons/loader.svg'); }
 .i-lock { --i: url('./icons/lock.svg'); }

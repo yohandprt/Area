@@ -91,7 +91,23 @@
       "message": "Bonjour ! Pense à regarder tes tâches du jour.",
       "subject": "Rappel du jour",
       "body": "Bonjour ! Pense à regarder tes tâches du jour."
-    }
+    },
+    "history": "Voir l'historique"
+  },
+  "history": {
+    "title": "Historique · {{name}}",
+    "crumb": "Historique",
+    "crumbs": "Fil d'Ariane",
+    "text": "Toutes les exécutions de ce workflow, les plus récentes en premier.",
+    "loading": "Chargement de l'historique…",
+    "error": "Impossible de charger l'historique",
+    "columns": {
+      "status": "Statut",
+      "when": "Date et heure",
+      "duration": "Durée"
+    },
+    "empty": "Aucune exécution pour l'instant",
+    "emptyText": "Chaque fois que ce workflow se déclenche, une ligne apparaît ici avec son résultat. Tu peux aussi le lancer à la main depuis la liste des workflows."
   },
   "dates": {
     "today": "Aujourd'hui à {{time}}",

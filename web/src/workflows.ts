@@ -8,9 +8,10 @@ import type { components } from './api/schema'
 
 export type Run = components['schemas']['RunResponse']
 export type Node = components['schemas']['NodeInfo']
-export type Workflow = components['schemas']['WorkflowResponse'] & { lastRun?: Run }
+// Un workflow et toutes ses exécutions, les plus récentes d'abord.
+export type Workflow = components['schemas']['WorkflowResponse'] & { runs: Run[] }
 
-// Charge les workflows (les plus récents d'abord), puis la dernière exécution de chacun :
+// Charge les workflows (les plus récents d'abord), puis les exécutions de chacun :
 // une requête par workflow, il y en a peu.
 export function useWorkflows() {
   const [workflows, setWorkflows] = useState<Workflow[]>()
@@ -26,7 +27,7 @@ export function useWorkflows() {
         const runs = await Promise.all(
           data.map((workflow) => api.GET('/workflows/{workflow_id}/runs', { params: { path: { workflow_id: workflow.id } } })),
         )
-        const listed = data.map((workflow, index) => ({ ...workflow, lastRun: runs[index].data?.[0] }))
+        const listed = data.map((workflow, index) => ({ ...workflow, runs: runs[index].data ?? [] }))
         if (current) setWorkflows(listed.toSorted((a, b) => b.id - a.id))
       })
       .catch(() => current && setFailed(true))
@@ -80,7 +81,8 @@ export async function deleteWorkflow(id: number) {
 // L'étape qui a fait échouer la dernière exécution. Le serveur écrit « service.action: raison » :
 // on retrouve l'étape à partir de ce début, et on ne montre jamais son texte (technique, en anglais).
 export function failedStep(workflow: Workflow) {
-  const error = workflow.lastRun?.status === 'failed' ? (workflow.lastRun.error ?? '') : undefined
+  const run = workflow.runs.at(0)
+  const error = run?.status === 'failed' ? (run.error ?? '') : undefined
   if (error === undefined) return undefined
   const index = workflow.nodes.findIndex((node) => node.service && error.startsWith(`${node.service}.${node.name}:`))
   return { index, node: workflow.nodes[index] as Node | undefined, notConnected: error.includes('not subscribed') }
@@ -117,15 +119,28 @@ export function useRunToast() {
 }
 
 // « Aujourd'hui à 09:00 », « Hier à 18:00 », sinon « 2 déc. à 09:00 », à l'heure locale.
+// Avec seconds, l'heure est à la seconde près (« 09:00:02 ») : utile dans l'historique.
 export function useWhen() {
   const { t, i18n } = useTranslation()
-  return (iso: string) => {
+  return (iso: string, seconds = false) => {
     const date = new Date(iso)
-    const time = date.toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' })
+    const time = date.toLocaleTimeString(i18n.language, {
+      hour: '2-digit',
+      minute: '2-digit',
+      ...(seconds && { second: '2-digit' }),
+    })
     const midnight = (day: Date) => new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime()
     const days = Math.round((midnight(new Date()) - midnight(date)) / 86_400_000)
     if (days === 0) return t('dates.today', { time })
     if (days === 1) return t('dates.yesterday', { time })
     return t('dates.on', { date: date.toLocaleDateString(i18n.language, { day: 'numeric', month: 'short' }), time })
   }
+}
+
+// Durée d'une exécution : « 1,8 s », ou « — » tant qu'elle n'est pas finie.
+export function useDuration() {
+  const { i18n } = useTranslation()
+  const seconds = new Intl.NumberFormat(i18n.language, { style: 'unit', unit: 'second', maximumFractionDigits: 1 })
+  return (run: Run) =>
+    run.finished_at ? seconds.format((Date.parse(run.finished_at) - Date.parse(run.started_at)) / 1000) : '—'
 }

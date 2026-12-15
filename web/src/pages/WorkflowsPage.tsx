@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import Guide from '../components/Guide'
 import Help from '../components/Help'
+import StatusBadge from '../components/StatusBadge'
 import Switch from '../components/Switch'
 import Toast from '../components/Toast'
 import { useDismiss } from '../components/useDismiss'
@@ -28,15 +29,7 @@ const FILTERS: Record<Filter, (workflow: Workflow) => boolean> = {
   all: () => true,
   on: (workflow) => workflow.enabled,
   off: (workflow) => !workflow.enabled,
-  failed: (workflow) => workflow.lastRun?.status === 'failed',
-}
-
-const BADGES: Record<Status, { tone: string; icon: string }> = {
-  succeeded: { tone: 'ok', icon: 'check-circle' },
-  failed: { tone: 'fail', icon: 'x-circle' },
-  running: { tone: 'run', icon: 'loader spin' },
-  off: { tone: 'off', icon: 'pause-circle' },
-  never: { tone: 'off', icon: 'circle-dashed' },
+  failed: (workflow) => workflow.runs.at(0)?.status === 'failed',
 }
 
 // Au-delà, la chaîne d'icônes se termine par « +N ».
@@ -89,7 +82,7 @@ function Chain({ nodes, label }: { nodes: Node[]; label?: string }) {
 
 type MenuProps = { workflow: Workflow; onRun: () => void; onDelete: () => void }
 
-// Le bouton « … » d'une ligne et son menu : Modifier, Lancer maintenant, Supprimer.
+// Le bouton « … » d'une ligne et son menu : Modifier, Lancer maintenant, Voir l'historique, Supprimer.
 function RowMenu({ workflow, onRun, onDelete }: MenuProps) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
@@ -130,6 +123,10 @@ function RowMenu({ workflow, onRun, onDelete }: MenuProps) {
             <span className="i i-play" aria-hidden="true" />
             {t('workflows.run')}
           </button>
+          <Link className="menu-item" to={`/workflows/${workflow.id}/history`}>
+            <span className="i i-history" aria-hidden="true" />
+            {t('workflows.history')}
+          </Link>
           <div className="menu-sep" />
           <button type="button" className="menu-item danger" onClick={choose(onDelete)}>
             <span className="i i-trash" aria-hidden="true" />
@@ -148,8 +145,8 @@ function WorkflowRow({ workflow, running, onToggle, onRun, onDelete }: RowProps)
   const text = useServiceText()
   const when = useWhen()
   const chainLabel = useChainLabel()
-  const status: Status = running ? 'running' : !workflow.enabled ? 'off' : (workflow.lastRun?.status ?? 'never')
-  const badge = BADGES[status]
+  const lastRun = workflow.runs.at(0)
+  const status: Status = running ? 'running' : !workflow.enabled ? 'off' : (lastRun?.status ?? 'never')
   const failure = failedStep(workflow)
 
   return (
@@ -161,11 +158,8 @@ function WorkflowRow({ workflow, running, onToggle, onRun, onDelete }: RowProps)
         <Chain nodes={workflow.nodes} label={chainLabel(workflow.nodes)} />
       </div>
       <div className="wf-last">
-        <span className={`badge ${badge.tone}`}>
-          <span className={`i i-${badge.icon}`} aria-hidden="true" />
-          {t(`workflows.status.${status}`)}
-        </span>
-        {workflow.lastRun && <span className="wf-when tnum">{when(workflow.lastRun.started_at)}</span>}
+        <StatusBadge status={status} label={t(`workflows.status.${status}`)} />
+        {lastRun && <span className="wf-when tnum">{when(lastRun.started_at)}</span>}
       </div>
       <div className="wf-actions">
         <Switch label={t('workflows.enable', { name: workflow.name })} checked={workflow.enabled} onChange={onToggle} />
@@ -376,7 +370,7 @@ export default function WorkflowsPage() {
     setRunning((ids) => [...ids, workflow.id])
     const result = await runWorkflow(workflow.id)
     setRunning((ids) => ids.filter((id) => id !== workflow.id))
-    if (result) update(workflow.id, { lastRun: result })
+    if (result) update(workflow.id, { runs: [result, ...workflow.runs] })
     setToast(runToast(result))
   }
 
