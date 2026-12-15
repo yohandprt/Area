@@ -16,7 +16,7 @@ Ce document décrit à quoi sert chaque dossier du dépôt, et qui en est respon
 └── .github/         CI/CD (GitHub Actions)
 ```
 
-`docker-compose.yml`, `.env.example`, `README.md`, `HOWTOCONTRIBUTE.md` et `CONTRIBUTING.md` sont à la racine.
+`docker-compose.yml`, `.env.example`, `setup.sh` (prépare `.env`), `README.md`, `HOWTOCONTRIBUTE.md` et `CONTRIBUTING.md` sont à la racine.
 
 ## `server/` · Thomas et Yohan
 
