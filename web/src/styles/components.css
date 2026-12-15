@@ -616,6 +616,10 @@
   color: #4fc88e;
 }
 
+.toast > .i.fail {
+  color: #ff7a73;
+}
+
 .toast-body {
   display: flex;
   flex: 1;
@@ -751,4 +755,78 @@
 .pill-x:hover {
   background: var(--surface-3);
   color: var(--text);
+}
+
+/* Interrupteur activé / désactivé. */
+.switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--border-input);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+  transition: transform 0.2s var(--ease);
+}
+
+.switch[aria-checked='true'] {
+  background: var(--accent);
+}
+
+.switch[aria-checked='true']::after {
+  transform: translateX(16px);
+}
+
+.switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.switch-label {
+  min-width: 64px;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@container app (max-width: 760px) {
+  .switch {
+    width: 44px;
+    height: 24px;
+  }
+
+  .switch::after {
+    width: 20px;
+    height: 20px;
+  }
+
+  .switch[aria-checked='true']::after {
+    transform: translateX(20px);
+  }
+
+  .switch-wrap {
+    min-height: 44px;
+  }
 }

@@ -89,6 +89,31 @@ export function draftOrder(draft: Draft): Entry[] {
   ]
 }
 
+// L'inverse de toRequest : un workflow lu sur le serveur redevient un brouillon modifiable.
+// Les valeurs repassent en texte, comme dans les champs ; les réactions se rangent selon leur branche.
+export function fromWorkflow(name: string, nodes: components['schemas']['NodeInfo'][]): Draft {
+  const step = (node: (typeof nodes)[number]): Step => ({
+    id: nextId++,
+    service: node.service ?? '',
+    name: node.name ?? '',
+    parameters: Object.fromEntries(Object.entries(node.parameters ?? {}).map(([key, value]) => [key, String(value)])),
+  })
+  const draft: Draft = { ...newDraft(), name }
+  for (const node of nodes) {
+    const parameters = node.parameters ?? {}
+    if (node.kind === 'trigger') draft.trigger = step(node)
+    else if (node.kind === 'condition') {
+      draft.condition = {
+        id: nextId++,
+        value: typeof parameters.value === 'string' ? parameters.value : '',
+        operator: parameters.operator === 'is_not_one_of' ? 'is_not_one_of' : 'is_one_of',
+        compareTo: Array.isArray(parameters.compare_to) ? parameters.compare_to.map(String) : [],
+      }
+    } else draft[node.branch ?? 'reactions'].push(step(node))
+  }
+  return draft
+}
+
 // Le service d'une étape, ce qu'il propose pour ce rôle, et l'action (ou réaction) choisie.
 export function lookup(services: Service[], kind: Kind, step: Step) {
   const service = services.find((choice) => choice.name === step.service && choice[kind].length > 0)

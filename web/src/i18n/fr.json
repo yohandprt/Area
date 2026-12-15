@@ -5,6 +5,19 @@
     "text": "Tes workflows apparaîtront ici : « quand il se passe ça, fais ça ».",
     "new": "Nouveau workflow"
   },
+  "workflows": {
+    "on": "Activé",
+    "off": "Désactivé",
+    "run": "Lancer maintenant",
+    "running": "Exécution…",
+    "ran": {
+      "succeeded": "Exécution réussie",
+      "succeededText": "Toutes les étapes se sont bien passées.",
+      "failed": "L'exécution a échoué",
+      "failedText": "Une étape n'a pas pu se faire : vérifie ses réglages et la connexion du service."
+    },
+    "toggleFailed": "Impossible de changer l'état du workflow"
+  },
   "notFound": {
     "title": "Page introuvable",
     "text": "Le lien est peut-être incorrect, ou la page a été déplacée.",
@@ -274,6 +287,15 @@
       "friday": "vendredi",
       "saturday": "samedi",
       "sunday": "dimanche"
-    }
+    },
+    "editTitle": "Modifier le workflow",
+    "saved": "Enregistré",
+    "savedOffText": "Il est désactivé : active-le pour qu'il tourne sur le serveur.",
+    "enable": "Activer ce workflow",
+    "saveFirst": "Enregistre le workflow pour pouvoir le lancer ou l'activer.",
+    "saveChangesFirst": "Enregistre tes modifications avant de le lancer.",
+    "missing": "Ce workflow n'existe plus",
+    "missingText": "Il a peut-être été supprimé. Retourne à la liste de tes workflows.",
+    "loadFailed": "Impossible d'ouvrir ce workflow"
   }
 }

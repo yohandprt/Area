@@ -19,6 +19,7 @@ export default function App() {
             <Route index element={<HomePage />} />
             <Route path="services" element={<ServicesPage />} />
             <Route path="workflows/new" element={<BuilderPage />} />
+            <Route path="workflows/:id" element={<BuilderPage />} />
           </Route>
         </Route>
         <Route path="login" element={<LoginPage />} />
